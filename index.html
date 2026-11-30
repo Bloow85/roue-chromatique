@@ -1,7 +1,8 @@
+<!DOCTYPE html>
 <!--
 ================================================================================
   PROJET    : Roue Chromatique d'Atelier RYB & Suite Figuriniste
-  VERSION   : 4.3 (Aide Interactive, Boutons ? Tactiles, Logo Pinceau+Aéro & HEX)
+  VERSION   : 4.4 (Mode Interactive Drag&Drop, Kimera Kolors, Barre Allégée & Vues)
   AUTEUR    : Marc BRONKAERT (bloow85)
   ANNÉE     : 2026 - Tous droits réservés / All Rights Reserved
   CONDITIONS: Usage strictement personnel et d'atelier autorisé.
@@ -10,12 +11,11 @@
               est formellement interdite.
 ================================================================================
 -->
-<!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Roue Chromatique d'Atelier (RYB) &amp; Suite Figuriniste v4.3</title>
+    <title>Roue Chromatique d'Atelier (RYB) &amp; Suite Figuriniste v4.4</title>
     <style>
         :root {
             --bg-color: #0e0c18;
@@ -34,35 +34,20 @@
             --suite-thinner-col: #06b6d4;
             --suite-retarder-col: #a855f7;
         }
-
         * { box-sizing: border-box; }
-
         html, body { max-width: 100%; overflow-x: hidden; }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: linear-gradient(145deg, #0c0b14 0%, #120d21 50%, #141022 100%);
-            color: var(--text-color);
-            margin: 0;
-            padding: 16px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            position: relative;
+            color: var(--text-color); margin: 0; padding: 16px 20px;
+            display: flex; flex-direction: column; align-items: center; min-height: 100vh;
+            user-select: none; -webkit-tap-highlight-color: transparent; position: relative;
         }
-
         button, input, select { touch-action: manipulation; font-family: inherit; }
 
-        /* Arrière-plan artistique "Pétales Iridescents" (CSS/SVG pur autonome) */
+        /* Arrière-plan artistique "Pétales Iridescents" */
         #iridescent-bg {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
+            position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
             background: radial-gradient(circle at 20% 20%, rgba(45, 22, 84, 0.55) 0%, transparent 55%),
                         radial-gradient(circle at 82% 78%, rgba(194, 24, 91, 0.22) 0%, transparent 50%),
                         linear-gradient(155deg, #0c0b14 0%, #110e1d 55%, #141022 100%);
@@ -71,85 +56,52 @@
         .petal-group-a { transform-origin: 40% 45%; animation: petalBreathA 22s ease-in-out infinite alternate; }
         .petal-group-b { transform-origin: 65% 55%; animation: petalBreathB 28s ease-in-out infinite alternate; }
         .petal-group-c { transform-origin: 50% 50%; animation: petalBreathC 34s ease-in-out infinite alternate; }
-        @keyframes petalBreathA {
-            0% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); opacity: 0.9; }
-            100% { transform: translate3d(18px, -14px, 0) scale(1.045) rotate(1.5deg); opacity: 1; }
-        }
-        @keyframes petalBreathB {
-            0% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); opacity: 0.85; }
-            100% { transform: translate3d(-20px, 16px, 0) scale(1.05) rotate(-1.8deg); opacity: 0.98; }
-        }
-        @keyframes petalBreathC {
-            0% { transform: translate3d(-8px, 6px, 0) scale(0.99); opacity: 0.72; }
-            100% { transform: translate3d(12px, -10px, 0) scale(1.03); opacity: 0.88; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .petal-group-a, .petal-group-b, .petal-group-c { animation: none; }
-        }
+        @keyframes petalBreathA { 0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); opacity: .9; } 100% { transform: translate3d(18px,-14px,0) scale(1.045) rotate(1.5deg); opacity: 1; } }
+        @keyframes petalBreathB { 0% { transform: translate3d(0,0,0) scale(1) rotate(0deg); opacity: .85; } 100% { transform: translate3d(-20px,16px,0) scale(1.05) rotate(-1.8deg); opacity: .98; } }
+        @keyframes petalBreathC { 0% { transform: translate3d(-8px,6px,0) scale(.99); opacity: .72; } 100% { transform: translate3d(12px,-10px,0) scale(1.03); opacity: .88; } }
+        @media (prefers-reduced-motion: reduce) { .petal-group-a, .petal-group-b, .petal-group-c { animation: none; } }
 
         header, .main-view, footer { position: relative; z-index: 1; }
-
-        /* En-tête & Navigation */
         header { text-align: center; margin-bottom: 18px; width: 100%; max-width: 1320px; }
         h1 { margin: 0 0 6px 0; font-size: 1.7rem; letter-spacing: -0.5px; }
         p.subtitle { margin: 0 0 12px 0; color: var(--text-muted); font-size: 0.94rem; }
         .atelier-toolbar { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; }
         .main-nav-tabs {
-            display: inline-flex;
-            background: rgba(16, 19, 28, 0.85);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color);
-            border-radius: 24px;
-            padding: 3px;
-            gap: 4px;
+            display: inline-flex; background: rgba(16, 19, 28, 0.85);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color); border-radius: 24px; padding: 3px; gap: 4px;
         }
         .main-tab-btn {
-            background: transparent; border: none; color: var(--text-muted);
-            padding: 7px 14px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-            gap: 7px; transition: all 0.2s; min-height: 36px;
+            background: transparent; border: none; color: var(--text-muted); padding: 7px 14px;
+            border-radius: 20px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: all 0.2s; min-height: 36px;
         }
         .main-tab-btn:hover { color: var(--text-color); }
         .main-tab-btn.active { background: linear-gradient(135deg, #3b82f6, #6366f1); color: #fff; box-shadow: 0 2px 10px rgba(59, 130, 246, 0.4); }
         .tab-icon-svg { width: 18px; height: 18px; flex-shrink: 0; display: inline-block; }
         .status-btn {
             background: var(--panel-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color); color: var(--text-color);
-            padding: 7px 13px; border-radius: 20px; font-size: 0.78rem; cursor: pointer;
-            display: inline-flex; align-items: center; gap: 8px; transition: all 0.2s; min-height: 38px;
+            border: 1px solid var(--border-color); color: var(--text-color); padding: 7px 14px;
+            border-radius: 20px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 7px; transition: all 0.2s; min-height: 38px;
         }
         .status-btn:hover { border-color: var(--accent-color); background: rgba(35, 40, 54, 0.92); }
-        .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: var(--warn-color); flex-shrink: 0; }
-        .status-dot.ok { background: var(--success-color); box-shadow: 0 0 6px var(--success-color); }
-
         .main-view { display: none; width: 100%; max-width: 1320px; justify-content: center; }
         .main-view.active { display: flex; flex-direction: column; align-items: center; }
 
         /* Boutons ? contextuels & Encarts d'aide */
         .card-title-group { display: inline-flex; align-items: center; gap: 7px; }
         .help-q-btn {
-            width: 22px; height: 22px; border-radius: 50%;
-            border: 1px solid rgba(148, 163, 184, 0.45);
-            background: rgba(30, 41, 59, 0.75); color: #cbd5e1;
-            font-size: 0.72rem; font-weight: 800; line-height: 1;
-            cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
-            transition: all 0.18s; flex-shrink: 0; padding: 0;
+            width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(148, 163, 184, 0.45);
+            background: rgba(30, 41, 59, 0.75); color: #cbd5e1; font-size: 0.72rem; font-weight: 800; line-height: 1;
+            cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.18s; flex-shrink: 0; padding: 0;
         }
         .help-q-btn:hover { border-color: var(--accent-color); color: #fff; background: rgba(59, 130, 246, 0.35); }
         .help-q-btn.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; box-shadow: 0 0 8px rgba(59, 130, 246, 0.45); }
         .help-inline-box {
-            display: none;
-            background: rgba(15, 23, 42, 0.92);
-            border: 1px solid rgba(59, 130, 246, 0.38);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 6px;
-            padding: 9px 11px;
-            margin-bottom: 12px;
-            font-size: 0.76rem;
-            line-height: 1.45;
-            color: #cbd5e1;
-            user-select: text;
+            display: none; background: rgba(15, 23, 42, 0.92); border: 1px solid rgba(59, 130, 246, 0.38);
+            border-left: 3px solid var(--accent-color); border-radius: 6px; padding: 9px 11px;
+            margin-bottom: 12px; font-size: 0.76rem; line-height: 1.45; color: #cbd5e1; user-select: text;
         }
         .help-inline-box.open { display: block; }
         .help-inline-box strong { color: #f8fafc; }
@@ -158,29 +110,37 @@
         .workspace-grid { display: grid; grid-template-columns: 350px 430px 400px; gap: 20px; max-width: 1240px; width: 100%; align-items: start; }
         .left-panel, .center-panel, .right-panel { min-width: 0; width: 100%; }
         @media (max-width: 1240px) { .workspace-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; } }
-
         .card {
             background-color: var(--panel-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
             border-radius: 12px; padding: 16px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
             border: 1px solid var(--border-color); margin-bottom: 16px; width: 100%; position: relative; z-index: 1;
         }
         .card:last-child { margin-bottom: 0; }
-        .card h2 {
-            font-size: 1.05rem; margin: 0 0 12px 0; border-bottom: 1px solid var(--border-color);
-            padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+        .card h2 { font-size: 1.05rem; margin: 0 0 12px 0; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .wheel-card { display: flex; flex-direction: column; align-items: center; padding: 18px 16px 20px 16px; }
+
+        .wheel-mode-switch {
+            display: inline-flex; width: 100%; max-width: 340px; background: var(--card-inner);
+            border: 1px solid var(--border-color); border-radius: 10px; padding: 3px; gap: 4px; margin-bottom: 14px;
         }
-        .wheel-card { display: flex; flex-direction: column; align-items: center; padding: 20px 16px; }
-        .wheel-wrapper { position: relative; width: 100%; max-width: 390px; aspect-ratio: 1 / 1; height: auto; touch-action: none; cursor: grab; }
-        .wheel-wrapper:active { cursor: grabbing; }
+        .wheel-mode-btn {
+            flex: 1; background: transparent; border: none; color: var(--text-muted); padding: 6px 10px;
+            border-radius: 7px; font-size: 0.76rem; font-weight: 700; cursor: pointer; transition: all 0.2s; text-align: center;
+        }
+        .wheel-mode-btn:hover { color: var(--text-color); }
+        .wheel-mode-btn.active { background: var(--accent-color); color: #fff; box-shadow: 0 2px 8px rgba(59, 130, 246, 0.38); }
+
+        .wheel-wrapper { position: relative; width: 100%; max-width: 390px; aspect-ratio: 1 / 1; height: auto; touch-action: pan-y; cursor: grab; }
+        .wheel-wrapper:active, .wheel-wrapper.wheel-dragging { cursor: grabbing; }
         .wheel-wrapper svg { width: 100%; height: 100%; display: block; overflow: visible; }
-        .wheel-nav { display: flex; gap: 8px; margin-top: 14px; width: 100%; justify-content: center; }
-        .nav-btn {
-            background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-color);
-            padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
-        }
+        .wheel-nav { display: flex; gap: 8px; margin-top: 14px; width: 100%; justify-content: center; flex-wrap: wrap; }
+        .nav-btn { background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-color); padding: 6px 11px; border-radius: 6px; cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
         .nav-btn:hover { background: rgba(51, 65, 85, 0.7); }
         .nav-btn.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
         .nav-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .nav-btn-invert { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; font-weight: 600; }
+        .nav-btn-invert:hover { background: rgba(56, 189, 248, 0.26); border-color: #38bdf8; color: #fff; }
+
         .btn-ai {
             background: linear-gradient(135deg, #6366f1, #8b5cf6); border: 1px solid #a78bfa; color: #fff;
             font-weight: 600; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem;
@@ -190,82 +150,48 @@
         .btn-ai:disabled { opacity: 0.6; cursor: wait; }
 
         .tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
-        .tab-btn {
-            background-color: var(--card-inner); color: var(--text-muted); border: 1px solid var(--border-color);
-            padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; transition: all 0.2s;
-        }
+        .tab-btn { background-color: var(--card-inner); color: var(--text-muted); border: 1px solid var(--border-color); padding: 5px 9px; border-radius: 6px; cursor: pointer; font-size: 0.78rem; transition: all 0.2s; }
         .tab-btn.active { background-color: var(--accent-color); color: white; border-color: var(--accent-color); }
         .harmony-results { display: grid; grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: 8px; }
         .color-box { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-        .swatch {
-            width: 100%; height: 38px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.18);
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.15s ease;
-        }
+        .swatch { width: 100%; height: 38px; border-radius: 6px; border: 2px solid rgba(255,255,255,0.18); box-shadow: inset 0 2px 4px rgba(0,0,0,0.3); cursor: pointer; transition: transform 0.15s ease; }
         .swatch:hover { transform: scale(1.05); }
         .color-label { font-size: 0.72rem; font-weight: 500; text-align: center; }
         .color-hex { font-size: 0.68rem; color: var(--text-muted); font-family: monospace; }
         .shades-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
 
         .mix-container { display: flex; flex-direction: column; gap: 12px; }
-        .mix-preview {
-            display: flex; align-items: center; justify-content: space-between;
-            background: var(--card-inner); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);
-        }
+        .mix-preview { display: flex; align-items: center; justify-content: space-between; background: var(--card-inner); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); }
         .mix-swatch { width: 44px; height: 44px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); }
         .slider-container { display: flex; flex-direction: column; gap: 4px; }
         .slider-container input[type=range] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
         .slider-labels { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); }
-        .mix-result-box {
-            display: flex; align-items: center; gap: 12px; background: var(--card-inner);
-            padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);
-        }
+        .mix-result-box { display: flex; align-items: center; gap: 12px; background: var(--card-inner); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); }
         .mix-result-swatch { width: 52px; height: 52px; border-radius: 8px; border: 2px solid #fff; flex-shrink: 0; cursor: pointer; }
         .badge { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; background: #2d3748; color: #cbd5e1; }
 
-        .paint-equivalences {
-            margin-top: 12px; background: var(--card-inner); padding: 10px; border-radius: 8px;
-            border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 6px;
-        }
+        .paint-equivalences { margin-top: 12px; background: var(--card-inner); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 6px; }
         .paint-row { display: flex; justify-content: space-between; font-size: 0.75rem; align-items: center; gap: 8px; }
         .paint-brand { font-weight: bold; color: var(--text-muted); white-space: nowrap; }
         .paint-name { color: #e2e8f0; text-align: right; font-family: monospace; display: inline-flex; align-items: center; gap: 6px; }
         .paint-none { color: var(--text-muted); font-style: italic; text-align: right; font-size: 0.72rem; }
         .pot-dot { width: 10px; height: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); display: inline-block; flex-shrink: 0; }
-        .wheel-adjusters {
-            width: 100%; margin-top: 16px; background: var(--card-inner); padding: 12px;
-            border-radius: 8px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px;
-        }
+        .wheel-adjusters { width: 100%; margin-top: 14px; background: var(--card-inner); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 10px; }
 
         /* OSL */
         .osl-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-        .btn-light {
-            background: var(--card-inner); color: #cbd5e1; border: 1px solid var(--border-color);
-            padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75rem;
-            display: flex; align-items: center; gap: 6px; transition: all 0.2s;
-        }
+        .btn-light { background: var(--card-inner); color: #cbd5e1; border: 1px solid var(--border-color); padding: 5px 8px; border-radius: 6px; cursor: pointer; font-size: 0.75rem; display: flex; align-items: center; gap: 6px; transition: all 0.2s; }
         .btn-light:hover { border-color: #64748b; }
         .btn-light.active { background: #1e293b; border-color: var(--accent-color); color: #fff; box-shadow: 0 0 8px rgba(59, 130, 246, 0.4); }
         .btn-light span.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
-        .osl-sphere-wrapper {
-            display: flex; flex-direction: column; align-items: center; background: #0a0c10;
-            padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 12px;
-        }
+        .osl-sphere-wrapper { display: flex; flex-direction: column; align-items: center; background: #0a0c10; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 12px; }
         #osl-canvas { border-radius: 50%; box-shadow: 0 4px 16px rgba(0,0,0,0.6); }
-        .osl-reaction-row {
-            display: flex; align-items: center; justify-content: space-around; background: var(--card-inner);
-            padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 0.75rem; border: 1px solid var(--border-color);
-        }
+        .osl-reaction-row { display: flex; align-items: center; justify-content: space-around; background: var(--card-inner); padding: 8px; border-radius: 6px; margin-bottom: 10px; font-size: 0.75rem; border: 1px solid var(--border-color); }
         .osl-swatch-mini { width: 28px; height: 28px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); cursor: pointer; }
-        .osl-advice-box {
-            background: rgba(15, 19, 28, 0.9); border-left: 3px solid var(--accent-color);
-            padding: 8px 10px; border-radius: 0 6px 6px 0; font-size: 0.78rem; line-height: 1.45; color: #cbd5e1;
-        }
+        .osl-advice-box { background: rgba(15, 19, 28, 0.9); border-left: 3px solid var(--accent-color); padding: 8px 10px; border-radius: 0 6px 6px 0; font-size: 0.78rem; line-height: 1.45; color: #cbd5e1; }
 
         /* Photo Référence & Loupe 1px */
-        .dropzone {
-            border: 2px dashed var(--border-color); border-radius: 8px; padding: 18px 14px; text-align: center;
-            cursor: pointer; transition: all 0.2s; background: var(--card-inner); margin-bottom: 12px;
-        }
+        .dropzone { border: 2px dashed var(--border-color); border-radius: 8px; padding: 18px 14px; text-align: center; cursor: pointer; transition: all 0.2s; background: var(--card-inner); margin-bottom: 12px; }
         .dropzone:hover { border-color: var(--accent-color); background: rgba(26, 34, 52, 0.9); }
         .preview-container { display: none; flex-direction: column; gap: 10px; }
         .image-viewport-wrapper {
@@ -276,47 +202,26 @@
         }
         .image-viewport-wrapper.panning, .image-viewport-wrapper.panning #ref-canvas { cursor: grabbing !important; }
         #ref-canvas { display: block; flex-shrink: 0; cursor: crosshair; transform-origin: center center; will-change: transform; box-shadow: 0 4px 16px rgba(0,0,0,0.65); }
-        #zoom-lens {
-            display: none; position: absolute; width: 105px; height: 105px; border-radius: 50%;
-            border: 2px solid rgba(56, 189, 248, 0.9); box-shadow: 0 6px 18px rgba(0,0,0,0.85), inset 0 0 8px rgba(0,0,0,0.45);
-            pointer-events: none; overflow: hidden; background-color: #000; z-index: 50;
-        }
+        #zoom-lens { display: none; position: absolute; width: 105px; height: 105px; border-radius: 50%; border: 2px solid rgba(56, 189, 248, 0.9); box-shadow: 0 6px 18px rgba(0,0,0,0.85), inset 0 0 8px rgba(0,0,0,0.45); pointer-events: none; overflow: hidden; background-color: #000; z-index: 50; }
         #lens-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
-        .lens-reticle {
-            position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 50%;
-            transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, 0.72);
-            box-shadow: 0 0 0 1px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.35); pointer-events: none;
-        }
-        .lens-reticle::after {
-            content: ''; position: absolute; top: 50%; left: 50%; width: 1px; height: 1px;
-            transform: translate(-50%, -50%); background-color: #ff1e42;
-            box-shadow: 0 0 1px 0.65px rgba(255,255,255,0.95); border-radius: 50%;
-        }
+        .lens-reticle { position: absolute; top: 50%; left: 50%; width: 18px; height: 18px; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, 0.72); box-shadow: 0 0 0 1px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(0,0,0,0.35); pointer-events: none; }
+        .lens-reticle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 1px; height: 1px; transform: translate(-50%, -50%); background-color: #ff1e42; box-shadow: 0 0 1px 0.65px rgba(255,255,255,0.95); border-radius: 50%; }
         .ref-tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; align-items: center; }
         .ref-tools .nav-btn { font-size: 0.74rem; padding: 6px 4px; text-align: center; white-space: nowrap; }
-        .ref-readout {
-            display: flex; gap: 12px; align-items: center; background: var(--card-inner);
-            padding: 10px; border-radius: 8px; border: 1px solid var(--border-color);
-        }
+        .ref-readout { display: flex; gap: 12px; align-items: center; background: var(--card-inner); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); }
         .value-meter { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
         .meter-bar { height: 8px; background: #334155; border-radius: 4px; overflow: hidden; position: relative; }
         .meter-fill { height: 100%; background: #38bdf8; width: 50%; transition: width 0.15s; }
 
-        /* Générateur de Fiche Recette */
+        /* Fiche Recette */
         .ai-controls { background: var(--card-inner); border: 1px solid #312e81; border-radius: 8px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
         .ai-input-row { display: flex; gap: 6px; }
-        .atelier-input, .atelier-select {
-            background: #0f1218; border: 1px solid var(--border-color); color: var(--text-color);
-            border-radius: 6px; padding: 6px 8px; font-size: 0.78rem; width: 100%;
-        }
+        .atelier-input, .atelier-select { background: #0f1218; border: 1px solid var(--border-color); color: var(--text-color); border-radius: 6px; padding: 6px 8px; font-size: 0.78rem; width: 100%; }
         .atelier-input:focus, .atelier-select:focus { outline: none; border-color: var(--accent-color); }
         #ai-recipe-panel { display: none; background: rgba(19, 22, 32, 0.92); border: 1px solid #4c1d95; border-radius: 8px; padding: 12px; user-select: text; }
         .recipe-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; gap: 8px; }
         .recipe-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-        .recipe-chip {
-            display: inline-flex; align-items: center; gap: 6px; background: var(--card-inner);
-            border: 1px solid var(--border-color); border-radius: 16px; padding: 4px 9px 4px 5px; font-size: 0.72rem; cursor: pointer; transition: border-color 0.2s;
-        }
+        .recipe-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--card-inner); border: 1px solid var(--border-color); border-radius: 16px; padding: 4px 9px 4px 5px; font-size: 0.72rem; cursor: pointer; transition: border-color 0.2s; }
         .recipe-chip:hover { border-color: #38bdf8; }
         .recipe-chip-dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.4); flex-shrink: 0; }
         .recipe-step { background: var(--card-inner); border-left: 3px solid var(--ai-accent); border-radius: 0 6px 6px 0; padding: 8px; margin-bottom: 8px; font-size: 0.75rem; line-height: 1.4; }
@@ -339,54 +244,28 @@
         .modal-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 12px; }
         .btn-primary { background: var(--accent-color); color: #fff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
         .btn-primary:hover { background: var(--accent-hover); }
-
-        .guide-block {
-            background: var(--card-inner);
-            border: 1px solid var(--border-color);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 8px;
-            padding: 11px 13px;
-            margin-bottom: 10px;
-            font-size: 0.8rem;
-            line-height: 1.48;
-            color: #cbd5e1;
-        }
+        .guide-block { background: var(--card-inner); border: 1px solid var(--border-color); border-left: 3px solid var(--accent-color); border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; font-size: 0.8rem; line-height: 1.48; color: #cbd5e1; }
         .guide-block h4 { margin: 0 0 5px 0; font-size: 0.88rem; color: #f8fafc; }
         .guide-block ul { margin: 5px 0 0 0; padding-left: 18px; }
         .guide-block li { margin-bottom: 4px; }
 
-        /* =====================================================================
-           VUE 2 : SUITE D'ATELIER (CLASSES ISOLÉES .suite-)
-           ===================================================================== */
+        /* VUE 2 : SUITE D'ATELIER (.suite-) */
         .suite-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 20px; width: 100%; max-width: 1320px; align-items: start; }
-        .suite-card {
-            background-color: var(--panel-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color); border-radius: 12px; padding: 18px;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42); width: 100%; min-width: 0; position: relative; z-index: 1;
-        }
+        .suite-card { background-color: var(--panel-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; box-shadow: 0 8px 28px rgba(0,0,0,0.42); width: 100%; min-width: 0; position: relative; z-index: 1; }
         .suite-card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 14px; }
         .suite-card-header h2 { margin: 0; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
         .suite-badge { font-size: 0.72rem; padding: 3px 8px; border-radius: 6px; background: #2d3748; color: #cbd5e1; font-weight: 600; }
         .suite-badge-accent { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
         .suite-badge-success { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
         .suite-badge-warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
-        .suite-btn {
-            background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-color);
-            padding: 7px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
-            transition: all 0.18s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        }
+        .suite-btn { background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-color); padding: 7px 11px; border-radius: 7px; font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.18s; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
         .suite-btn:hover { border-color: var(--accent-color); background: rgba(34, 39, 54, 0.92); }
         .suite-btn-primary { background: var(--accent-color); border-color: var(--accent-color); color: #fff; }
         .suite-btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-
         .suite-db-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; background: var(--card-inner); border: 1px solid var(--border-color); padding: 9px 10px; border-radius: 8px; margin-bottom: 12px; }
         .suite-db-actions { display: flex; gap: 6px; flex-wrap: wrap; }
         .suite-brand-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-        .suite-brand-pill {
-            background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-muted);
-            padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-            transition: all 0.18s; flex: 1 1 auto; text-align: center;
-        }
+        .suite-brand-pill { background: var(--card-inner); border: 1px solid var(--border-color); color: var(--text-muted); padding: 7px 11px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; transition: all 0.18s; flex: 1 1 auto; text-align: center; }
         .suite-brand-pill:hover { color: var(--text-color); border-color: #475569; }
         .suite-brand-pill.active { background: var(--accent-color); border-color: var(--accent-color); color: #fff; box-shadow: 0 0 10px rgba(59, 130, 246, 0.35); }
         .suite-search-filter-row { display: grid; grid-template-columns: 1fr 145px; gap: 8px; margin-bottom: 10px; }
@@ -398,11 +277,8 @@
         .suite-paint-list-item:hover { background: rgba(31, 37, 51, 0.85); }
         .suite-paint-list-item.selected { background: rgba(59, 130, 246, 0.18); border-left: 3px solid var(--accent-color); }
         .suite-paint-item-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-        .suite-swatch-chip { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, 0.25); flex-shrink: 0; position: relative; }
-        .suite-swatch-chip.metallic::after, .suite-source-big-swatch.metallic::after, .suite-equiv-swatch.metallic::after {
-            content: ''; position: absolute; inset: 0; border-radius: inherit;
-            background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 45%, rgba(255,255,255,0.22) 100%);
-        }
+        .suite-swatch-chip { width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; position: relative; }
+        .suite-swatch-chip.metallic::after, .suite-source-big-swatch.metallic::after, .suite-equiv-swatch.metallic::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, transparent 45%, rgba(255,255,255,0.22) 100%); }
         .suite-paint-item-name { font-size: 0.82rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .suite-paint-item-meta { font-size: 0.7rem; color: var(--text-muted); }
         .suite-paint-item-right { text-align: right; font-family: monospace; font-size: 0.74rem; color: var(--text-muted); flex-shrink: 0; }
@@ -445,7 +321,6 @@
         .suite-preset-chip { background: #0f1218; border: 1px solid var(--border-color); color: #cbd5e1; padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; cursor: pointer; }
         .suite-preset-chip:hover { border-color: var(--accent-color); }
         .suite-volume-controls input[type="range"] { width: 100%; accent-color: var(--accent-color); cursor: pointer; }
-
         .suite-dilution-results { background: rgba(16, 20, 30, 0.9); border: 1px solid #334155; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
         .suite-ratio-banner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         .suite-mix-stacked-bar { height: 14px; width: 100%; border-radius: 8px; overflow: hidden; display: flex; background: #0f1218; border: 1px solid var(--border-color); }
@@ -477,8 +352,8 @@
         #suite-toast-banner.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         footer { margin-top: 30px; margin-bottom: 15px; text-align: center; font-size: 0.8rem; color: #94a3b8; border-top: 1px solid var(--border-color); padding-top: 14px; width: 100%; max-width: 1320px; }
+        .visit-counter-line { margin-top: 6px; font-size: 0.74rem; color: #64748b; letter-spacing: 0.2px; }
 
-        /* Responsive Tablette (<= 1024px) & Mobile (<= 768px) */
         @media (max-width: 1024px) {
             body { padding: 14px 14px; }
             .workspace-grid { grid-template-columns: 1fr; max-width: 680px; gap: 16px; }
@@ -490,11 +365,9 @@
             .help-q-btn { width: 32px; height: 32px; font-size: 0.82rem; }
             .main-tab-btn, .status-btn, .nav-btn, .tab-btn, .btn-light, .btn-ai, .btn-primary,
             .atelier-input, .atelier-select, .suite-btn, .suite-brand-pill, .suite-choice-btn,
-            .suite-mode-btn, .suite-field-input, .suite-field-select, .suite-hex-copy-btn {
-                min-height: 44px; font-size: 0.84rem;
-            }
+            .suite-mode-btn, .suite-field-input, .suite-field-select, .suite-hex-copy-btn, .wheel-mode-btn { min-height: 44px; font-size: 0.84rem; }
             .swatch { min-height: 44px; }
-            .wheel-nav .nav-btn { flex: 1; }
+            .wheel-nav .nav-btn { flex: 1 1 120px; }
             .slider-container input[type=range], .suite-volume-controls input[type="range"] { height: 30px; }
             .image-viewport-wrapper { height: 290px; }
         }
@@ -510,6 +383,7 @@
             .card, .suite-card { padding: 14px 12px; margin-bottom: 14px; }
             .wheel-card { padding: 16px 12px; }
             .wheel-wrapper { max-width: 320px; }
+            .nav-btn-invert { flex-basis: 100%; order: 3; }
             .tabs { display: grid; grid-template-columns: repeat(2, 1fr); }
             .tabs .tab-btn:last-child { grid-column: span 2; }
             .osl-presets { display: grid; grid-template-columns: repeat(2, 1fr); }
@@ -525,7 +399,6 @@
 </head>
 <body>
 
-    <!-- ARRIÈRE-PLAN ARTISTIQUE "PÉTALES IRIDESCENTS" -->
     <div id="iridescent-bg" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
             <defs>
@@ -581,18 +454,16 @@
     </div>
 
     <header>
-        <h1>Roue Chromatique d'Atelier (RYB) <span class="badge" style="vertical-align:middle;">v4.3</span></h1>
+        <h1>Roue Chromatique d'Atelier (RYB) <span class="badge" style="vertical-align:middle;">v4.4</span></h1>
         <p class="subtitle">Palette physique rotative, optique OSL, analyse photo &amp; recettes, équivalences multi-marques &amp; dilution</p>
         <div class="atelier-toolbar">
             <nav class="main-nav-tabs" aria-label="Navigation des modules">
                 <button class="main-tab-btn active" id="main-tab-wheel" onclick="switchMainView('wheel')">🎨 Roue Chromatique</button>
                 <button class="main-tab-btn" id="main-tab-suite" onclick="switchMainView('suite')">
                     <svg class="tab-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <!-- Pinceau fin -->
                         <path d="M3 21l4.2-1.4 9.6-9.6-2.8-2.8-9.6 9.6L3 21z"/>
                         <path d="M14 7.2l2.8 2.8"/>
                         <path d="M18.2 3c1.1 0 2 .9 2 2 0 1.3-1.4 2.8-3.4 2.2.2-1.8.6-4.2 1.4-4.2z" fill="currentColor" stroke="none"/>
-                        <!-- Aérographe -->
                         <path d="M9 6h8.5l2.5 1.5-2.5 1.5H9z"/>
                         <path d="M13 6V3.5h2V6"/>
                         <path d="M21 7.5l1.5-.8M21 7.5l1.5.8"/>
@@ -600,21 +471,13 @@
                     <span>Suite d'Atelier</span>
                 </button>
             </nav>
-            <button class="status-btn" onclick="openModal('gemini-modal')">
-                <span class="status-dot" id="gemini-status-dot"></span>
-                <span id="gemini-status-label">Clé API : À configurer</span>
-            </button>
-            <button class="status-btn" onclick="openModal('db-modal')">
-                <span class="status-dot ok" id="db-status-dot"></span>
-                <span id="db-status-label">Base pots : Chargement...</span>
-            </button>
             <button class="status-btn" id="btn-help-modal" onclick="openModal('help-modal')">
                 <span>❓ Aide</span>
             </button>
         </div>
     </header>
 
-    <!-- VUE 1 : ROUE CHROMATIQUE D'ATELIER (ACTIF PAR DÉFAUT) -->
+    <!-- VUE 1 : ROUE CHROMATIQUE D'ATELIER -->
     <main class="main-view active" id="view-wheel">
         <div class="workspace-grid">
             <div class="left-panel">
@@ -715,9 +578,17 @@
 
             <div class="center-panel">
                 <div class="card wheel-card">
+                    <div class="wheel-mode-switch" role="group" aria-label="Mode de rotation de la roue">
+                        <button type="button" class="wheel-mode-btn" id="wheel-mode-classic" onclick="setWheelMode('classic')">Classique</button>
+                        <button type="button" class="wheel-mode-btn active" id="wheel-mode-interactive" onclick="setWheelMode('interactive')">Interactive (Drag &amp; Drop)</button>
+                    </div>
+
                     <div class="wheel-wrapper" id="wheel-wrapper">
                         <svg id="wheel-svg" viewBox="-210 -210 420 420">
-                            <g id="base-wheel"></g>
+                            <g id="base-wheel">
+                                <g id="wheel-sectors"></g>
+                                <g id="wheel-dots"></g>
+                            </g>
                             <g id="rotatable-disc">
                                 <circle cx="0" cy="0" r="140" fill="#1c202a" stroke="#475569" stroke-width="3" filter="drop-shadow(0 4px 8px rgba(0,0,0,0.5))"/>
                                 <circle cx="0" cy="0" r="135" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
@@ -731,10 +602,13 @@
                             </g>
                         </svg>
                     </div>
+
                     <div class="wheel-nav">
                         <button class="nav-btn" onclick="stepWheel(-1)">◀ Précédente</button>
+                        <button class="nav-btn nav-btn-invert" id="btn-invert-wheel" onclick="invertWheelOpposite()" title="Pivoter de 180° vers la couleur complémentaire opposée">⇄ Basculer sur l'opposée</button>
                         <button class="nav-btn" onclick="stepWheel(1)">Suivante ▶</button>
                     </div>
+
                     <div class="wheel-adjusters">
                         <div class="slider-container">
                             <div class="slider-labels">
@@ -751,7 +625,7 @@
                             <input type="range" id="wheel-lum" min="40" max="140" value="100" oninput="applyWheelAtmosphere()">
                         </div>
                     </div>
-                    <p class="instructions" style="font-size:0.75rem; color:var(--text-muted); margin:10px 0 0 0; text-align:center;">Faites glisser le disque central ou touchez un quartier.</p>
+                    <p class="instructions" id="wheel-instructions" style="font-size:0.75rem; color:var(--text-muted); margin:10px 0 0 0; text-align:center;">Glissez autour de l'anneau coloré ou touchez un secteur.</p>
                 </div>
             </div>
 
@@ -829,9 +703,12 @@
                             </div>
                         </div>
                         <div class="ai-controls">
-                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
                                 <span style="font-size:0.78rem; font-weight:bold; color:#c4b5fd;">✨ Générateur de Fiche Recette</span>
-                                <span class="badge" style="background:#312e81; color:#e0e7ff;">Auto</span>
+                                <span style="display:inline-flex; align-items:center; gap:6px;">
+                                    <span style="font-size:0.68rem; color:var(--accent-color); cursor:pointer;" onclick="openModal('gemini-modal')" title="Configurer la clé API">Clé ⚙</span>
+                                    <span class="badge" style="background:#312e81; color:#e0e7ff;">Auto</span>
+                                </span>
                             </div>
                             <div class="ai-input-row">
                                 <select id="ai-style-select" class="atelier-select" style="flex:1;">
@@ -866,10 +743,10 @@
                 </div>
                 <div class="help-inline-box" id="help-tip-converter">
                     <strong>Comment trouver l'équivalent d'un pot ?</strong><br>
-                    Choisissez votre marque de départ (ex. Citadel) puis filtrez par nom, référence ou famille. L'algorithme <strong>Redmean + HSL</strong> calcule le % de proximité visuelle dans les 4 autres marques (en séparant les peintures mates et métalliques). Touchez une pastille pour copier son <strong>#HEX</strong> ou cliquez sur <strong>Cibler →</strong> pour rebondir vers ce pot.
+                    Choisissez votre marque de départ (ex. Citadel ou Kimera Kolors) puis filtrez par nom, référence ou famille. L'algorithme <strong>Redmean + HSL</strong> calcule le % de proximité visuelle dans les autres marques (en séparant les peintures mates et métalliques). Touchez une pastille pour copier son <strong>#HEX</strong> ou cliquez sur <strong>Cibler →</strong> pour rebondir vers ce pot.
                 </div>
                 <div class="suite-db-toolbar">
-                    <span style="font-size:0.75rem; color:var(--text-muted);" id="suite-catalog-source-label">Catalogue intégré (5 marques)</span>
+                    <span style="font-size:0.75rem; color:var(--text-muted);" id="suite-catalog-source-label">Catalogue intégré (6 marques)</span>
                     <div class="suite-db-actions">
                         <input type="file" id="suite-json-import-input" accept=".json,application/json" style="display:none;" onchange="suiteImportCustomCatalog(this.files[0])">
                         <button class="suite-btn" onclick="document.getElementById('suite-json-import-input').click()">📂 Importer JSON</button>
@@ -879,7 +756,7 @@
                 </div>
                 <div class="suite-brand-pills" id="suite-brand-pills"></div>
                 <div class="suite-search-filter-row">
-                    <input type="search" id="suite-paint-search" class="suite-field-input" placeholder="Rechercher nom, réf. (ex: 70.908) ou #HEX..." oninput="suiteRenderSourcePaintList()">
+                    <input type="search" id="suite-paint-search" class="suite-field-input" placeholder="Rechercher nom, réf. (ex: KK-06) ou #HEX..." oninput="suiteRenderSourcePaintList()">
                     <select id="suite-category-filter" class="suite-field-select" onchange="suiteRenderSourcePaintList()">
                         <option value="all">Toutes familles</option>
                         <option value="Base/Vive">Vives &amp; Bases</option>
@@ -931,17 +808,11 @@
                     <button class="suite-mode-btn" id="suite-btn-mode-brush" onclick="suiteSetDilutionMode('brush')">🖌️ Pinceau</button>
                 </div>
                 <div class="suite-param-group">
-                    <div class="suite-param-label">
-                        <span>1. Usage souhaité</span>
-                        <span id="suite-usage-hint" style="font-weight:normal; color:var(--text-muted); font-size:0.72rem;">Couvrance uniforme</span>
-                    </div>
+                    <div class="suite-param-label"><span>1. Usage souhaité</span><span id="suite-usage-hint" style="font-weight:normal; color:var(--text-muted); font-size:0.72rem;">Couvrance uniforme</span></div>
                     <div class="suite-option-grid-2" id="suite-usage-buttons-grid"></div>
                 </div>
                 <div class="suite-param-group" id="suite-nozzle-group">
-                    <div class="suite-param-label">
-                        <span>2. Diamètre de buse</span>
-                        <span style="font-weight:normal; color:var(--text-muted); font-size:0.72rem;">Adapte fluidité &amp; pression</span>
-                    </div>
+                    <div class="suite-param-label"><span>2. Diamètre de buse</span><span style="font-weight:normal; color:var(--text-muted); font-size:0.72rem;">Adapte fluidité &amp; pression</span></div>
                     <div class="suite-option-grid-4" id="suite-nozzle-buttons-grid">
                         <button class="suite-choice-btn" onclick="suiteSetNozzle('0.2', this)">0,2 mm</button>
                         <button class="suite-choice-btn active" onclick="suiteSetNozzle('0.28', this)">0,28 mm</button>
@@ -991,31 +862,13 @@
                         <div class="suite-seg-retarder" id="suite-bar-retarder" style="width:8%;"></div>
                     </div>
                     <div class="suite-ingredients-grid">
-                        <div class="suite-ing-box paint">
-                            <div class="suite-ing-title">Peinture</div>
-                            <div class="suite-ing-main-val" id="suite-val-paint-primary">9 gtt</div>
-                            <div class="suite-ing-sub-val" id="suite-val-paint-sub">45% · 0,45 ml</div>
-                        </div>
-                        <div class="suite-ing-box thinner">
-                            <div class="suite-ing-title" id="suite-thinner-label">Diluant</div>
-                            <div class="suite-ing-main-val" id="suite-val-thinner-primary">9,5 gtt</div>
-                            <div class="suite-ing-sub-val" id="suite-val-thinner-sub">47% · 0,48 ml</div>
-                        </div>
-                        <div class="suite-ing-box retarder">
-                            <div class="suite-ing-title" id="suite-retarder-label">Retardateur</div>
-                            <div class="suite-ing-main-val" id="suite-val-retarder-primary">1,5 gtt</div>
-                            <div class="suite-ing-sub-val" id="suite-val-retarder-sub">8% · 0,08 ml</div>
-                        </div>
+                        <div class="suite-ing-box paint"><div class="suite-ing-title">Peinture</div><div class="suite-ing-main-val" id="suite-val-paint-primary">9 gtt</div><div class="suite-ing-sub-val" id="suite-val-paint-sub">45% · 0,45 ml</div></div>
+                        <div class="suite-ing-box thinner"><div class="suite-ing-title" id="suite-thinner-label">Diluant</div><div class="suite-ing-main-val" id="suite-val-thinner-primary">9,5 gtt</div><div class="suite-ing-sub-val" id="suite-val-thinner-sub">47% · 0,48 ml</div></div>
+                        <div class="suite-ing-box retarder"><div class="suite-ing-title" id="suite-retarder-label">Retardateur</div><div class="suite-ing-main-val" id="suite-val-retarder-primary">1,5 gtt</div><div class="suite-ing-sub-val" id="suite-val-retarder-sub">8% · 0,08 ml</div></div>
                     </div>
                     <div class="suite-specs-grid">
-                        <div class="suite-spec-box" id="suite-pressure-box">
-                            <div class="suite-spec-label" id="suite-spec-left-label">Pression indicative</div>
-                            <div class="suite-spec-value" id="suite-spec-pressure-val">18–24 PSI (1,2–1,6 bar)</div>
-                        </div>
-                        <div class="suite-spec-box">
-                            <div class="suite-spec-label">Consistance attendue</div>
-                            <div class="suite-spec-value" id="suite-spec-consistency-val">Lait demi-écrémé fluide</div>
-                        </div>
+                        <div class="suite-spec-box" id="suite-pressure-box"><div class="suite-spec-label" id="suite-spec-left-label">Pression indicative</div><div class="suite-spec-value" id="suite-spec-pressure-val">18–24 PSI (1,2–1,6 bar)</div></div>
+                        <div class="suite-spec-box"><div class="suite-spec-label">Consistance attendue</div><div class="suite-spec-value" id="suite-spec-consistency-val">Lait demi-écrémé fluide</div></div>
                     </div>
                     <div class="suite-advice-panel" id="suite-dilution-advice"></div>
                 </div>
@@ -1034,10 +887,9 @@
     <div class="modal-backdrop" id="help-modal">
         <div class="modal-box modal-wide">
             <div class="modal-header">
-                <h3>❓ Guide Pratique de l'Atelier (v4.3)</h3>
+                <h3>❓ Guide Pratique de l'Atelier (v4.4)</h3>
                 <button class="modal-close" onclick="closeModal('help-modal')">✕</button>
             </div>
-
             <div class="guide-block">
                 <h4>1. À quoi servent les codes couleur <code>#HEX</code> copiables ?</h4>
                 Chaque pastille de couleur affiche un code commençant par <code>#</code> (ex. <code>#9A1115</code>). Un simple clic copie ce code exact dans votre presse-papiers pour :
@@ -1047,10 +899,9 @@
                     <li>le tester sur un concept ou une photo dans un logiciel de dessin (<strong>Procreate, Krita, Photoshop</strong>).</li>
                 </ul>
             </div>
-
             <div class="guide-block" style="border-left-color:#a855f7;">
                 <h4>2. Comment utiliser la Roue Chromatique (RYB) ?</h4>
-                Tournez le disque central (ou touchez un quartier) pour choisir votre couleur principale (<strong>TEINTE CLÉ</strong>). Les repères géométriques vous montrent aussitôt les couleurs qui s'accordent ensemble :
+                Choisissez le mode <strong>Interactive (Drag &amp; Drop)</strong> pour glisser directement autour de l'anneau coloré, ou le mode <strong>Classique</strong>. Utilisez <strong>⇄ Basculer sur l'opposée</strong> pour inverser instantanément votre teinte clé et sa complémentaire :
                 <ul>
                     <li><strong>Complémentaire :</strong> l'opposée exacte (contraste fort idéal entre armure et cape/socle).</li>
                     <li><strong>Opposé divisé (Split) :</strong> les 2 voisines de la complémentaire (contraste riche et plus facile à doser).</li>
@@ -1059,7 +910,6 @@
                 </ul>
                 <em>Astuce :</em> baissez les curseurs <strong>Saturation</strong> et <strong>Luminosité</strong> sous la roue pour passer en ambiance <strong>Grimdark</strong> ou <strong>Pastel</strong> ; les pots conseillés s'adaptent en temps réel !
             </div>
-
             <div class="guide-block" style="border-left-color:#10b981;">
                 <h4>3. Ombres naturelles (Neutralisation) &amp; Simulation OSL</h4>
                 <ul>
@@ -1067,37 +917,29 @@
                     <li><strong>Optique &amp; OSL :</strong> sélectionnez une source lumineuse (Flamme, Plasma Vert, Cyan Magic…) pour voir comment elle modifie votre pigment de base et quelle teinte poser en glacis ou sur l'arête.</li>
                 </ul>
             </div>
-
             <div class="guide-block" style="border-left-color:#38bdf8;">
                 <h4>4. Photo Référence, Loupe 1 px &amp; Fiche de Recette</h4>
                 <ul>
                     <li>Chargez la photo d'une figurine ou d'une illustration. Zoomez à la molette ou au pincement à 2 doigts (jusqu'à <code>x4</code>) et glissez pour explorer chaque recoin.</li>
                     <li>Survolez avec le viseur circulaire (point central de <strong>1 pixel</strong>) et cliquez/touchez pour mesurer la luminosité (ombre / demi-teinte / rehaut) et trouver le pot le plus proche. Activez <strong>N&amp;B</strong> pour contrôler vos contrastes.</li>
-                    <li>Configurez votre <strong>Clé API</strong> en haut de l'écran pour générer automatiquement une <strong>Fiche de Recette en 4 étapes</strong> depuis votre photo.</li>
+                    <li>Configurez votre <strong>Clé API</strong> dans le panneau photo pour générer automatiquement une <strong>Fiche de Recette en 4 étapes</strong> depuis votre photo.</li>
                 </ul>
             </div>
-
             <div class="guide-block" style="border-left-color:#f59e0b;">
                 <h4>5. Suite d'Atelier (Convertisseur &amp; Calculateur de Dilution)</h4>
                 <ul>
-                    <li><strong>Convertisseur Multi-Marques :</strong> trouvez instantanément l'équivalent d'un pot chez <em>Vallejo, Citadel, AK Interactive, Army Painter</em> et <em>Scale75</em>, ou importez votre propre base <code>.json</code>.</li>
+                    <li><strong>Convertisseur Multi-Marques :</strong> trouvez instantanément l'équivalent d'un pot chez <em>Citadel, Vallejo, AK Interactive, Army Painter, Scale75</em> et <em>Kimera Kolors (Mono-pigment)</em>, ou importez votre propre base <code>.json</code>.</li>
                     <li><strong>Calculateur de Dilution :</strong> choisissez <em>Aérographe</em> (avec diamètre de buse) ou <em>Pinceau</em>, l'usage et la viscosité du pot pour obtenir le dosage exact <strong>Peinture / Diluant / Retardateur</strong> en gouttes ou en ml (<code>1 ml ≈ 20 gouttes</code>).</li>
                 </ul>
             </div>
-
-            <div class="modal-actions">
-                <button class="btn-primary" onclick="closeModal('help-modal')">Compris, retour à l'établi !</button>
-            </div>
+            <div class="modal-actions"><button class="btn-primary" onclick="closeModal('help-modal')">Compris, retour à l'établi !</button></div>
         </div>
     </div>
 
     <!-- Modale Configuration Clé API -->
     <div class="modal-backdrop" id="gemini-modal">
         <div class="modal-box">
-            <div class="modal-header">
-                <h3>⚙️ Configuration Clé API</h3>
-                <button class="modal-close" onclick="closeModal('gemini-modal')">✕</button>
-            </div>
+            <div class="modal-header"><h3>⚙️ Configuration Clé API</h3><button class="modal-close" onclick="closeModal('gemini-modal')">✕</button></div>
             <div class="modal-section">
                 <label class="modal-label" for="gemini-key-input">Clé API pour l'analyse photo</label>
                 <input type="password" id="gemini-key-input" class="atelier-input" placeholder="AIzaSy...">
@@ -1119,13 +961,10 @@
         </div>
     </div>
 
-    <!-- Modale Base de données des Pots (Roue Chromatique) -->
+    <!-- Modale Base de données des Pots -->
     <div class="modal-backdrop" id="db-modal">
         <div class="modal-box">
-            <div class="modal-header">
-                <h3>🎨 Base de Données des Peintures (Roue)</h3>
-                <button class="modal-close" onclick="closeModal('db-modal')">✕</button>
-            </div>
+            <div class="modal-header"><h3>🎨 Base de Données des Peintures (Roue)</h3><button class="modal-close" onclick="closeModal('db-modal')">✕</button></div>
             <div class="modal-section" style="background:var(--card-inner); padding:10px; border-radius:8px; border:1px solid var(--border-color); font-size:0.76rem;">
                 <div><strong>Source active :</strong> <span id="db-info-source">-</span></div>
                 <div style="margin-top:4px;"><strong>Version :</strong> <span id="db-info-version">-</span> · <strong>Pots :</strong> <span id="db-info-count">0</span></div>
@@ -1139,10 +978,7 @@
             </div>
             <div class="modal-section">
                 <label class="modal-label" for="db-url-input">2. Synchroniser depuis une URL JSON</label>
-                <div style="display:flex; gap:6px;">
-                    <input type="url" id="db-url-input" class="atelier-input" placeholder="https://.../peintures_db.json">
-                    <button class="btn-primary" onclick="syncPaintDatabaseFromUrl()">Sync</button>
-                </div>
+                <div style="display:flex; gap:6px;"><input type="url" id="db-url-input" class="atelier-input" placeholder="https://.../peintures_db.json"><button class="btn-primary" onclick="syncPaintDatabaseFromUrl()">Sync</button></div>
             </div>
             <div class="modal-actions">
                 <button class="nav-btn" onclick="exportCurrentDatabaseJson()">Exporter JSON</button>
@@ -1155,202 +991,37 @@
     <div id="suite-toast-banner">Copié !</div>
 
     <footer>
-        (c) 2026 <strong style="color:#cbd5e1;">Marc BRONKAERT</strong> (bloow85) — Roue Chromatique d'Atelier &amp; Suite Figuriniste v4.3. Tous droits réservés. Outil autonome conçu pour figurinistes &amp; modélistes.
+        <div>(c) 2026 <strong style="color:#cbd5e1;">Marc BRONKAERT</strong> (bloow85) — Roue Chromatique d'Atelier &amp; Suite Figuriniste v4.4. Tous droits réservés. Outil autonome conçu pour figurinistes &amp; modélistes.</div>
+        <div class="visit-counter-line" id="visit-counter" aria-live="polite">👁️ <span id="visit-count-value">...</span> vues</div>
     </footer>
 
     <script>
         /* =====================================================================
-           BASE MAÎTRE PARTAGÉE (TUPLES COMPACTS : [brand,range,cat,name,ref,hex,metal?])
+           UTILITAIRES STOCKAGE SÉCURISÉ & BASE MAÎTRE COMPACTE
            ===================================================================== */
-        const MASTER_PAINT_TUPLES = [
-            // CITADEL
-            ["Citadel","Base","Base/Vive","Khorne Red","21-02","#650001"],
-            ["Citadel","Base","Base/Vive","Mephiston Red","21-03","#9A1115"],
-            ["Citadel","Layer","Base/Vive","Evil Sunz Scarlet","22-03","#C01411"],
-            ["Citadel","Layer","Base/Vive","Wild Rider Red","22-04","#E82E1B"],
-            ["Citadel","Layer","Base/Vive","Troll Slayer Orange","22-05","#F16C23"],
-            ["Citadel","Layer","Base/Vive","Fire Dragon Bright","22-06","#F4874E"],
-            ["Citadel","Base","Base/Vive","Averland Sunset","21-04","#FBB81C"],
-            ["Citadel","Layer","Base/Vive","Flash Gitz Yellow","22-08","#FFF300"],
-            ["Citadel","Layer","Base/Vive","Dorn Yellow","22-72","#FFF55A"],
-            ["Citadel","Layer","Base/Vive","Moot Green","22-24","#3FAF49"],
-            ["Citadel","Layer","Base/Vive","Warpstone Glow","22-23","#0F702B"],
-            ["Citadel","Base","Base/Vive","Caliban Green","21-12","#003D15"],
-            ["Citadel","Base","Base/Vive","Death Guard Green","21-40","#6D774D"],
-            ["Citadel","Layer","Base/Vive","Sotek Green","22-16","#0B6371"],
-            ["Citadel","Base","Base/Vive","Macragge Blue","21-08","#0F3D7C"],
-            ["Citadel","Layer","Base/Vive","Alaitoc Blue","22-11","#2F4F85"],
-            ["Citadel","Layer","Base/Vive","Teclis Blue","22-13","#3877BF"],
-            ["Citadel","Base","Base/Vive","Kantor Blue","21-07","#02134E"],
-            ["Citadel","Layer","Base/Vive","Xereus Purple","22-37","#47125A"],
-            ["Citadel","Base","Base/Vive","Screamer Pink","21-31","#7A1448"],
-            ["Citadel","Base","Brun/Terre","Dryad Bark","21-24","#2B241D"],
-            ["Citadel","Base","Brun/Terre","Rhinox Hide","21-22","#462B24"],
-            ["Citadel","Base","Brun/Terre","Mournfang Brown","21-19","#64240E"],
-            ["Citadel","Layer","Brun/Terre","Skrag Brown","22-45","#8B480F"],
-            ["Citadel","Layer","Brun/Terre","XV-88","22-46","#6C4811"],
-            ["Citadel","Layer","Brun/Terre","Balor Brown","22-47","#875408"],
-            ["Citadel","Base","Brun/Terre","Steel Legion Drab","21-20","#5E513E"],
-            ["Citadel","Layer","Brun/Terre","Baneblade Brown","22-50","#8F7C68"],
-            ["Citadel","Base","Brun/Terre","Zandri Dust","21-14","#9E915C"],
-            ["Citadel","Layer","Brun/Terre","Karak Stone","22-51","#B79D78"],
-            ["Citadel","Layer","Brun/Terre","Ushabti Bone","22-32","#ABA173"],
-            ["Citadel","Layer","Brun/Terre","Screaming Skull","22-33","#D4C99E"],
-            ["Citadel","Base","Chair","Bugman's Glow","21-16","#804C43"],
-            ["Citadel","Layer","Chair","Cadian Fleshtone","22-41","#C47D61"],
-            ["Citadel","Layer","Chair","Kislev Flesh","22-42","#D1A570"],
-            ["Citadel","Base","Chair","Rakarth Flesh","21-15","#9C998D"],
-            ["Citadel","Base","Neutre","Mechanicus Standard Grey","21-26","#3D4648"],
-            ["Citadel","Layer","Neutre","Dawnstone","22-57","#6F7779"],
-            ["Citadel","Layer","Neutre","Administratum Grey","22-58","#989C94"],
-            ["Citadel","Base","Neutre","Abaddon Black","21-25","#231F20"],
-            ["Citadel","Base","Neutre","Corax White","21-52","#FFFFFF"],
-            ["Citadel","Layer","Métal","Stormhost Silver","22-59","#CED3D6",1],
-            ["Citadel","Base","Métal","Leadbelcher","21-28","#71767A",1],
-            ["Citadel","Base","Métal","Retributor Armour","21-34","#C89B3C",1],
-            ["Citadel","Base","Métal","Balthasar Gold","21-29","#8B573A",1],
-            // VALLEJO
-            ["Vallejo","Model Color","Neutre","Blanc","70.951","#F7F7F7"],
-            ["Vallejo","Model Color","Neutre","Gris Ciel","70.989","#A8B0AC"],
-            ["Vallejo","Model Color","Neutre","Gris Neutre","70.992","#747A7C"],
-            ["Vallejo","Model Color","Neutre","Gris Londres","70.836","#535A5C"],
-            ["Vallejo","Model Color","Neutre","Gris Basalte","70.869","#414648"],
-            ["Vallejo","Model Color","Neutre","Noir","70.950","#1B1B1B"],
-            ["Vallejo","Model Color","Brun/Terre","Ivoire","70.918","#EAE0C8"],
-            ["Vallejo","Model Color","Brun/Terre","Beige","70.976","#D4C39A"],
-            ["Vallejo","Model Color","Brun/Terre","Sable Jaune","70.917","#C2A97A"],
-            ["Vallejo","Model Color","Brun/Terre","Khaki","70.988","#8A7956"],
-            ["Vallejo","Model Color","Brun/Terre","Ocre Jaune","70.913","#BD8C3E"],
-            ["Vallejo","Model Color","Brun/Terre","Marron Cuir","70.940","#7C482B"],
-            ["Vallejo","Model Color","Brun/Terre","Terre Mat","70.983","#5E4335"],
-            ["Vallejo","Model Color","Brun/Terre","Marron Foncé","70.984","#4D3225"],
-            ["Vallejo","Model Color","Chair","Chair Claire","70.928","#EBBFA4"],
-            ["Vallejo","Model Color","Chair","Chair de Base","70.815","#DA9B78"],
-            ["Vallejo","Game Color","Chair","Chair Bronzée","72.036","#9E6049"],
-            ["Vallejo","Model Color","Base/Vive","Jaune Primaire","70.953","#FDE737"],
-            ["Vallejo","Model Color","Base/Vive","Jaune Profond","70.915","#F6BE23"],
-            ["Vallejo","Game Color","Base/Vive","Orange Feu","72.008","#F46E24"],
-            ["Vallejo","Model Color","Base/Vive","Rouge Vermillon","70.909","#D63229"],
-            ["Vallejo","Model Color","Base/Vive","Rouge Carmin","70.908","#B92832"],
-            ["Vallejo","Model Color","Base/Vive","Rouge Noir","70.859","#5E2124"],
-            ["Vallejo","Model Color","Base/Vive","Magenta","70.945","#B52762"],
-            ["Vallejo","Game Color","Base/Vive","Violet Impérial","72.016","#5C226D"],
-            ["Vallejo","Model Color","Base/Vive","Bleu Intense","70.925","#23499E"],
-            ["Vallejo","Model Color","Base/Vive","Bleu Royal","70.809","#1D3C7A"],
-            ["Vallejo","Model Color","Base/Vive","Bleu Prusse Foncé","70.899","#1B2E4B"],
-            ["Vallejo","Model Color","Base/Vive","Turquoise","70.966","#1A768C"],
-            ["Vallejo","Game Color","Base/Vive","Vert Écume","72.033","#8FC94B"],
-            ["Vallejo","Model Color","Base/Vive","Vert Permanent","70.968","#2D853D"],
-            ["Vallejo","Model Color","Base/Vive","Vert Sombre","70.970","#1B462C"],
-            ["Vallejo","Model Color","Métal","Argent","70.997","#C8CCCE",1],
-            ["Vallejo","Model Color","Métal","Acier Huileux","70.865","#62676B",1],
-            ["Vallejo","Game Color","Métal","Or Brillant","72.055","#CFA23B",1],
-            ["Vallejo","Model Color","Métal","Cuivre","70.999","#9E5E3E",1],
-            // AK INTERACTIVE
-            ["AK Interactive","3rd Gen","Neutre","White","AK11001","#FAFAFA"],
-            ["AK Interactive","3rd Gen","Neutre","Silver Grey","AK11011","#B5B8B6"],
-            ["AK Interactive","3rd Gen","Neutre","Neutral Grey","AK11015","#777B7D"],
-            ["AK Interactive","3rd Gen","Neutre","Basalt Grey","AK11018","#505457"],
-            ["AK Interactive","3rd Gen","Neutre","Black","AK11029","#1A1A1A"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Deck Tan","AK11026","#C4B9A2"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Beige","AK11035","#D2BE96"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Khaki","AK11127","#948259"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Ochre","AK11048","#B98338"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Leather Brown","AK11104","#75472B"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Saddle Brown","AK11106","#6A3B26"],
-            ["AK Interactive","3rd Gen","Brun/Terre","Dark Brown","AK11109","#4B3227"],
-            ["AK Interactive","3rd Gen","Chair","Light Flesh","AK11054","#ECC3AA"],
-            ["AK Interactive","3rd Gen","Chair","Basic Skin Tone","AK11056","#D9A184"],
-            ["AK Interactive","3rd Gen","Chair","Warm Flesh","AK11058","#A3644B"],
-            ["AK Interactive","3rd Gen","Base/Vive","Volcanic Yellow","AK11044","#F7DF26"],
-            ["AK Interactive","3rd Gen","Base/Vive","Deep Yellow","AK11045","#F2B622"],
-            ["AK Interactive","3rd Gen","Base/Vive","Deep Orange","AK11079","#EB5E1B"],
-            ["AK Interactive","3rd Gen","Base/Vive","Scarlet Red","AK11085","#D12622"],
-            ["AK Interactive","3rd Gen","Base/Vive","Blood Red","AK11088","#B51E24"],
-            ["AK Interactive","3rd Gen","Base/Vive","Wine Red","AK11092","#6E1824"],
-            ["AK Interactive","3rd Gen","Base/Vive","Magenta","AK11068","#B82266"],
-            ["AK Interactive","3rd Gen","Base/Vive","Purple","AK11073","#69287D"],
-            ["AK Interactive","3rd Gen","Base/Vive","Ultramarine","AK11180","#2A5BB5"],
-            ["AK Interactive","3rd Gen","Base/Vive","Star Blue","AK11179","#1A4D96"],
-            ["AK Interactive","3rd Gen","Base/Vive","Prussian Blue","AK11185","#182D54"],
-            ["AK Interactive","3rd Gen","Base/Vive","Turquoise","AK11168","#167A8E"],
-            ["AK Interactive","3rd Gen","Base/Vive","Frog Green","AK11145","#4D9A3A"],
-            ["AK Interactive","3rd Gen","Base/Vive","Deep Green","AK11154","#1F6D36"],
-            ["AK Interactive","3rd Gen","Base/Vive","Dark Green","AK11156","#193F27"],
-            ["AK Interactive","3rd Gen","Métal","Natural Steel","AK11212","#BFC4C8",1],
-            ["AK Interactive","3rd Gen","Métal","Gunmetal","AK11214","#5C6166",1],
-            ["AK Interactive","3rd Gen","Métal","Rusty Gold","AK11194","#C9963B",1],
-            ["AK Interactive","3rd Gen","Métal","Copper","AK11199","#9B5939",1],
-            // ARMY PAINTER
-            ["Army Painter","Fanatic","Neutre","Matt White","WP3006","#FAFAFA"],
-            ["Army Painter","Fanatic","Neutre","Ash Grey","WP3012","#A2A9AA"],
-            ["Army Painter","Fanatic","Neutre","Uniform Grey","WP3014","#6B7375"],
-            ["Army Painter","Fanatic","Neutre","Dungeon Grey","WP3016","#495052"],
-            ["Army Painter","Fanatic","Neutre","Matt Black","WP3001","#1C1C1C"],
-            ["Army Painter","Fanatic","Brun/Terre","Mummy Robes","WP3008","#DDD7C8"],
-            ["Army Painter","Fanatic","Brun/Terre","Skeleton Bone","WP3089","#C8BC94"],
-            ["Army Painter","Fanatic","Brun/Terre","Desert Yellow","WP3087","#9E8956"],
-            ["Army Painter","Fanatic","Brun/Terre","Banshee Brown","WP3095","#9A816A"],
-            ["Army Painter","Fanatic","Brun/Terre","Leather Brown","WP3091","#7A4E32"],
-            ["Army Painter","Fanatic","Brun/Terre","Fur Brown","WP3092","#693B25"],
-            ["Army Painter","Fanatic","Brun/Terre","Oak Brown","WP3093","#543728"],
-            ["Army Painter","Fanatic","Chair","Kobold Skin","WP3102","#ECC1A5"],
-            ["Army Painter","Fanatic","Chair","Barbarian Flesh","WP3104","#D28E6E"],
-            ["Army Painter","Fanatic","Chair","Jasper Skin","WP3106","#8B5442"],
-            ["Army Painter","Fanatic","Base/Vive","Daemonic Yellow","WP3044","#FCEE21"],
-            ["Army Painter","Fanatic","Base/Vive","Bright Gold","WP3042","#F8BD22"],
-            ["Army Painter","Fanatic","Base/Vive","Hot Orange","WP3039","#F6861F"],
-            ["Army Painter","Fanatic","Base/Vive","Rust Orange","WP3037","#E05219"],
-            ["Army Painter","Fanatic","Base/Vive","Pure Red","WP3032","#C81D25"],
-            ["Army Painter","Fanatic","Base/Vive","Basilisk Red","WP3030","#7D161A"],
-            ["Army Painter","Fanatic","Base/Vive","Warlock Magenta","WP3083","#B91E6A"],
-            ["Army Painter","Fanatic","Base/Vive","Alien Purple","WP3077","#6B267D"],
-            ["Army Painter","Fanatic","Base/Vive","Deep Azure","WP3072","#303394"],
-            ["Army Painter","Fanatic","Base/Vive","Regal Blue","WP3068","#1A3E8C"],
-            ["Army Painter","Fanatic","Base/Vive","Deep Ocean Blue","WP3066","#13294E"],
-            ["Army Painter","Fanatic","Base/Vive","Hydra Turquoise","WP3062","#1B7A96"],
-            ["Army Painter","Fanatic","Base/Vive","Sub-Lime","WP3051","#9FD13C"],
-            ["Army Painter","Fanatic","Base/Vive","Greenskin","WP3053","#2A843B"],
-            ["Army Painter","Fanatic","Base/Vive","Angel Green","WP3055","#134723"],
-            ["Army Painter","Fanatic","Métal","Shining Silver","WP3202","#C9CFD3",1],
-            ["Army Painter","Fanatic","Métal","Plate Mail Metal","WP3203","#6E7378",1],
-            ["Army Painter","Fanatic","Métal","Greedy Gold","WP3209","#CCA03C",1],
-            ["Army Painter","Fanatic","Métal","Weapon Bronze","WP3212","#945938",1],
-            // SCALE75
-            ["Scale75","Scalecolor","Neutre","White Sands","SC-02","#F2EFE8"],
-            ["Scale75","Scalecolor","Neutre","Rainy Grey","SC-05","#9FA5A4"],
-            ["Scale75","Scalecolor","Neutre","Graphene Grey","SC-06","#6A7073"],
-            ["Scale75","Scalecolor","Neutre","Eclipse Grey","SC-07","#3E4346"],
-            ["Scale75","Scalecolor","Neutre","Black","SC-00","#171717"],
-            ["Scale75","Scalecolor","Brun/Terre","Mojave White","SC-17","#DFD5BC"],
-            ["Scale75","Scalecolor","Brun/Terre","Birch","SC-16","#C7BC96"],
-            ["Scale75","Scalecolor","Brun/Terre","Thar Brown","SC-18","#99875F"],
-            ["Scale75","Scalecolor","Brun/Terre","Sahara Yellow","SC-29","#BA8E45"],
-            ["Scale75","Scalecolor","Brun/Terre","Brown Leather","SC-13","#764A32"],
-            ["Scale75","Scalecolor","Brun/Terre","Walnut","SC-14","#5C3929"],
-            ["Scale75","Scalecolor","Brun/Terre","Black Leather","SC-12","#3B2820"],
-            ["Scale75","Scalecolor","Chair","Pale Skin","SC-19","#EAC3A8"],
-            ["Scale75","Scalecolor","Chair","Basic Flesh","SC-21","#D59C7A"],
-            ["Scale75","Scalecolor","Chair","Indian Shadow","SC-24","#8A5342"],
-            ["Scale75","Scalecolor","Base/Vive","Sol Yellow","SC-30","#FBE232"],
-            ["Scale75","Scalecolor","Base/Vive","Mars Orange","SC-34","#EC6B23"],
-            ["Scale75","Scalecolor","Base/Vive","Antares Red","SC-35","#D12B25"],
-            ["Scale75","Scalecolor","Base/Vive","Blood Red","SC-37","#A81B24"],
-            ["Scale75","Scalecolor","Base/Vive","Deep Red","SC-38","#6C141E"],
-            ["Scale75","Scalecolor","Base/Vive","Fuchsia","SC-40","#B52563"],
-            ["Scale75","Scalecolor","Base/Vive","Violet","SC-42","#5C226D"],
-            ["Scale75","Scalecolor","Base/Vive","Tesla Blue","SC-51","#2A58B2"],
-            ["Scale75","Scalecolor","Base/Vive","Cantabric Blue","SC-53","#1B3F85"],
-            ["Scale75","Scalecolor","Base/Vive","Navy Blue","SC-55","#142748"],
-            ["Scale75","Scalecolor","Base/Vive","Boreal Green","SC-49","#18768B"],
-            ["Scale75","Scalecolor","Base/Vive","Spring Green","SC-46","#76BA3E"],
-            ["Scale75","Scalecolor","Base/Vive","Irati Green","SC-47","#287C3B"],
-            ["Scale75","Scalecolor","Base/Vive","Ardennes Green","SC-45","#1A462B"],
-            ["Scale75","Metal n' Alchemy","Métal","Speed Metal","SC-64","#CBD1D4",1],
-            ["Scale75","Metal n' Alchemy","Métal","Black Metal","SC-63","#5A5E62",1],
-            ["Scale75","Metal n' Alchemy","Métal","Dwarven Gold","SC-71","#C89838",1],
-            ["Scale75","Metal n' Alchemy","Métal","Victorian Brass","SC-75","#965E3D",1]
+        function safeStorageGet(store, key) { try { return store.getItem(key); } catch (e) { return null; } }
+        function safeStorageSet(store, key, val) { try { store.setItem(key, val); } catch (e) {} }
+        function safeStorageRemove(store, key) { try { store.removeItem(key); } catch (e) {} }
+
+        const CAT_MAP = { B: "Base/Vive", T: "Brun/Terre", C: "Chair", N: "Neutre", M: "Métal" };
+        const RAW_CATALOG_GROUPS = [
+            ["Citadel","Base",[["B","Khorne Red","21-02","#650001"],["B","Mephiston Red","21-03","#9A1115"],["B","Averland Sunset","21-04","#FBB81C"],["B","Caliban Green","21-12","#003D15"],["B","Death Guard Green","21-40","#6D774D"],["B","Macragge Blue","21-08","#0F3D7C"],["B","Kantor Blue","21-07","#02134E"],["B","Screamer Pink","21-31","#7A1448"],["T","Dryad Bark","21-24","#2B241D"],["T","Rhinox Hide","21-22","#462B24"],["T","Mournfang Brown","21-19","#64240E"],["T","Steel Legion Drab","21-20","#5E513E"],["T","Zandri Dust","21-14","#9E915C"],["C","Bugman's Glow","21-16","#804C43"],["C","Rakarth Flesh","21-15","#9C998D"],["N","Mechanicus Standard Grey","21-26","#3D4648"],["N","Abaddon Black","21-25","#231F20"],["N","Corax White","21-52","#FFFFFF"],["M","Leadbelcher","21-28","#71767A",1],["M","Retributor Armour","21-34","#C89B3C",1],["M","Balthasar Gold","21-29","#8B573A",1]]],
+            ["Citadel","Layer",[["B","Evil Sunz Scarlet","22-03","#C01411"],["B","Wild Rider Red","22-04","#E82E1B"],["B","Troll Slayer Orange","22-05","#F16C23"],["B","Fire Dragon Bright","22-06","#F4874E"],["B","Flash Gitz Yellow","22-08","#FFF300"],["B","Dorn Yellow","22-72","#FFF55A"],["B","Moot Green","22-24","#3FAF49"],["B","Warpstone Glow","22-23","#0F702B"],["B","Sotek Green","22-16","#0B6371"],["B","Alaitoc Blue","22-11","#2F4F85"],["B","Teclis Blue","22-13","#3877BF"],["B","Xereus Purple","22-37","#47125A"],["T","Skrag Brown","22-45","#8B480F"],["T","XV-88","22-46","#6C4811"],["T","Balor Brown","22-47","#875408"],["T","Baneblade Brown","22-50","#8F7C68"],["T","Karak Stone","22-51","#B79D78"],["T","Ushabti Bone","22-32","#ABA173"],["T","Screaming Skull","22-33","#D4C99E"],["C","Cadian Fleshtone","22-41","#C47D61"],["C","Kislev Flesh","22-42","#D1A570"],["N","Dawnstone","22-57","#6F7779"],["N","Administratum Grey","22-58","#989C94"],["M","Stormhost Silver","22-59","#CED3D6",1]]],
+            ["Vallejo","Model Color",[["N","Blanc","70.951","#F7F7F7"],["N","Gris Ciel","70.989","#A8B0AC"],["N","Gris Neutre","70.992","#747A7C"],["N","Gris Londres","70.836","#535A5C"],["N","Gris Basalte","70.869","#414648"],["N","Noir","70.950","#1B1B1B"],["T","Ivoire","70.918","#EAE0C8"],["T","Beige","70.976","#D4C39A"],["T","Sable Jaune","70.917","#C2A97A"],["T","Khaki","70.988","#8A7956"],["T","Ocre Jaune","70.913","#BD8C3E"],["T","Marron Cuir","70.940","#7C482B"],["T","Terre Mat","70.983","#5E4335"],["T","Marron Foncé","70.984","#4D3225"],["C","Chair Claire","70.928","#EBBFA4"],["C","Chair de Base","70.815","#DA9B78"],["B","Jaune Primaire","70.953","#FDE737"],["B","Jaune Profond","70.915","#F6BE23"],["B","Rouge Vermillon","70.909","#D63229"],["B","Rouge Carmin","70.908","#B92832"],["B","Rouge Noir","70.859","#5E2124"],["B","Magenta","70.945","#B52762"],["B","Bleu Intense","70.925","#23499E"],["B","Bleu Royal","70.809","#1D3C7A"],["B","Bleu Prusse Foncé","70.899","#1B2E4B"],["B","Turquoise","70.966","#1A768C"],["B","Vert Permanent","70.968","#2D853D"],["B","Vert Sombre","70.970","#1B462C"],["M","Argent","70.997","#C8CCCE",1],["M","Acier Huileux","70.865","#62676B",1],["M","Cuivre","70.999","#9E5E3E",1]]],
+            ["Vallejo","Game Color",[["C","Chair Bronzée","72.036","#9E6049"],["B","Orange Feu","72.008","#F46E24"],["B","Violet Impérial","72.016","#5C226D"],["B","Vert Écume","72.033","#8FC94B"],["M","Or Brillant","72.055","#CFA23B",1]]],
+            ["AK Interactive","3rd Gen",[["N","White","AK11001","#FAFAFA"],["N","Silver Grey","AK11011","#B5B8B6"],["N","Neutral Grey","AK11015","#777B7D"],["N","Basalt Grey","AK11018","#505457"],["N","Black","AK11029","#1A1A1A"],["T","Deck Tan","AK11026","#C4B9A2"],["T","Beige","AK11035","#D2BE96"],["T","Khaki","AK11127","#948259"],["T","Ochre","AK11048","#B98338"],["T","Leather Brown","AK11104","#75472B"],["T","Saddle Brown","AK11106","#6A3B26"],["T","Dark Brown","AK11109","#4B3227"],["C","Light Flesh","AK11054","#ECC3AA"],["C","Basic Skin Tone","AK11056","#D9A184"],["C","Warm Flesh","AK11058","#A3644B"],["B","Volcanic Yellow","AK11044","#F7DF26"],["B","Deep Yellow","AK11045","#F2B622"],["B","Deep Orange","AK11079","#EB5E1B"],["B","Scarlet Red","AK11085","#D12622"],["B","Blood Red","AK11088","#B51E24"],["B","Wine Red","AK11092","#6E1824"],["B","Magenta","AK11068","#B82266"],["B","Purple","AK11073","#69287D"],["B","Ultramarine","AK11180","#2A5BB5"],["B","Star Blue","AK11179","#1A4D96"],["B","Prussian Blue","AK11185","#182D54"],["B","Turquoise","AK11168","#167A8E"],["B","Frog Green","AK11145","#4D9A3A"],["B","Deep Green","AK11154","#1F6D36"],["B","Dark Green","AK11156","#193F27"],["M","Natural Steel","AK11212","#BFC4C8",1],["M","Gunmetal","AK11214","#5C6166",1],["M","Rusty Gold","AK11194","#C9963B",1],["M","Copper","AK11199","#9B5939",1]]],
+            ["Army Painter","Fanatic",[["N","Matt White","WP3006","#FAFAFA"],["N","Ash Grey","WP3012","#A2A9AA"],["N","Uniform Grey","WP3014","#6B7375"],["N","Dungeon Grey","WP3016","#495052"],["N","Matt Black","WP3001","#1C1C1C"],["T","Mummy Robes","WP3008","#DDD7C8"],["T","Skeleton Bone","WP3089","#C8BC94"],["T","Desert Yellow","WP3087","#9E8956"],["T","Banshee Brown","WP3095","#9A816A"],["T","Leather Brown","WP3091","#7A4E32"],["T","Fur Brown","WP3092","#693B25"],["T","Oak Brown","WP3093","#543728"],["C","Kobold Skin","WP3102","#ECC1A5"],["C","Barbarian Flesh","WP3104","#D28E6E"],["C","Jasper Skin","WP3106","#8B5442"],["B","Daemonic Yellow","WP3044","#FCEE21"],["B","Bright Gold","WP3042","#F8BD22"],["B","Hot Orange","WP3039","#F6861F"],["B","Rust Orange","WP3037","#E05219"],["B","Pure Red","WP3032","#C81D25"],["B","Basilisk Red","WP3030","#7D161A"],["B","Warlock Magenta","WP3083","#B91E6A"],["B","Alien Purple","WP3077","#6B267D"],["B","Deep Azure","WP3072","#303394"],["B","Regal Blue","WP3068","#1A3E8C"],["B","Deep Ocean Blue","WP3066","#13294E"],["B","Hydra Turquoise","WP3062","#1B7A96"],["B","Sub-Lime","WP3051","#9FD13C"],["B","Greenskin","WP3053","#2A843B"],["B","Angel Green","WP3055","#134723"],["M","Shining Silver","WP3202","#C9CFD3",1],["M","Plate Mail Metal","WP3203","#6E7378",1],["M","Greedy Gold","WP3209","#CCA03C",1],["M","Weapon Bronze","WP3212","#945938",1]]],
+            ["Scale75","Scalecolor",[["N","White Sands","SC-02","#F2EFE8"],["N","Rainy Grey","SC-05","#9FA5A4"],["N","Graphene Grey","SC-06","#6A7073"],["N","Eclipse Grey","SC-07","#3E4346"],["N","Black","SC-00","#171717"],["T","Mojave White","SC-17","#DFD5BC"],["T","Birch","SC-16","#C7BC96"],["T","Thar Brown","SC-18","#99875F"],["T","Sahara Yellow","SC-29","#BA8E45"],["T","Brown Leather","SC-13","#764A32"],["T","Walnut","SC-14","#5C3929"],["T","Black Leather","SC-12","#3B2820"],["C","Pale Skin","SC-19","#EAC3A8"],["C","Basic Flesh","SC-21","#D59C7A"],["C","Indian Shadow","SC-24","#8A5342"],["B","Sol Yellow","SC-30","#FBE232"],["B","Mars Orange","SC-34","#EC6B23"],["B","Antares Red","SC-35","#D12B25"],["B","Blood Red","SC-37","#A81B24"],["B","Deep Red","SC-38","#6C141E"],["B","Fuchsia","SC-40","#B52563"],["B","Violet","SC-42","#5C226D"],["B","Tesla Blue","SC-51","#2A58B2"],["B","Cantabric Blue","SC-53","#1B3F85"],["B","Navy Blue","SC-55","#142748"],["B","Boreal Green","SC-49","#18768B"],["B","Spring Green","SC-46","#76BA3E"],["B","Irati Green","SC-47","#287C3B"],["B","Ardennes Green","SC-45","#1A462B"]]],
+            ["Scale75","Metal n' Alchemy",[["M","Speed Metal","SC-64","#CBD1D4",1],["M","Black Metal","SC-63","#5A5E62",1],["M","Dwarven Gold","SC-71","#C89838",1],["M","Victorian Brass","SC-75","#965E3D",1]]],
+            ["Kimera Kolors","Pure Pigments (Set 1)",[["N","The White","KK-01","#F7F7F5"],["N","Carbon Black","KK-02","#18181A"],["B","Cold Yellow","KK-03","#FBE81C"],["B","Warm Yellow","KK-04","#F8B618"],["B","Orange","KK-05","#F2621A"],["B","The Red","KK-06","#D11D22"],["B","Magenta","KK-07","#B51D65"],["B","Violet","KK-08","#521E75"],["B","Phthalo Blue","KK-09","#132E7A"],["B","Phthalo Green","KK-10","#0D663B"],["T","Satin Brown","KK-11","#6A3D26"],["T","Red Oxide","KK-12","#7D2A1E"],["T","Yellow Oxide","KK-13","#B87D28"]]]
         ];
+
+        const MASTER_PAINT_TUPLES = [];
+        RAW_CATALOG_GROUPS.forEach(([brand, range, items]) => {
+            items.forEach(it => {
+                MASTER_PAINT_TUPLES.push([brand, range, CAT_MAP[it[0]] || "Base/Vive", it[1], it[2], it[3], it[4] || 0]);
+            });
+        });
 
         /* =====================================================================
            NAVIGATION PRINCIPALE & INFOBULLES TACTILES (?)
@@ -1361,12 +1032,8 @@
             document.getElementById('main-tab-suite').classList.toggle('active', !isWheel);
             document.getElementById('view-wheel').classList.toggle('active', isWheel);
             document.getElementById('view-suite').classList.toggle('active', !isWheel);
-
             if (isWheel && typeof refImage !== 'undefined' && refImage && refImage.width) {
-                setTimeout(() => {
-                    if (canvasZoom === 1) renderRefCanvas();
-                    updateImageTransform();
-                }, 20);
+                setTimeout(() => { if (canvasZoom === 1) renderRefCanvas(); updateImageTransform(); }, 20);
             }
         }
 
@@ -1378,7 +1045,7 @@
         }
 
         /* =====================================================================
-           MODULE PRINCIPAL : ROUE CHROMATIQUE D'ATELIER (v4.1)
+           MODULE PRINCIPAL : ROUE CHROMATIQUE D'ATELIER (v4.4)
            ===================================================================== */
         const RYB_BASE = [
             { name: "Rouge", baseHex: "#FE2712", type: "Primaire", baseRgb: [254, 39, 18] },
@@ -1396,28 +1063,27 @@
         ];
 
         const DEFAULT_PAINTS_DB = {
-            version: "2026.4.3-intégrée",
+            version: "2026.4.4-intégrée",
             source: "Socle intégré enrichi hors-ligne",
-            paints: MASTER_PAINT_TUPLES
-                .filter(t => t[0] !== "Scale75" && !t[6])
-                .map(t => ({ brand: t[0], range: t[1], name: t[3], ref: t[4], hex: t[5] }))
+            paints: MASTER_PAINT_TUPLES.filter(t => t[0] !== "Scale75" && !t[6]).map(t => ({ brand: t[0], range: t[1], name: t[3], ref: t[4], hex: t[5] }))
         };
 
         const STORAGE_KEYS = {
             GEMINI_KEY: "atelier_gemini_api_key",
             GEMINI_MODEL: "atelier_gemini_model",
-            PAINTS_DB: "atelier_paints_db_v1"
+            PAINTS_DB: "atelier_paints_db_v2",
+            WHEEL_MODE: "atelier_wheel_mode_v1"
         };
 
         let PAINT_CATALOG = normalizePaintDb(JSON.parse(JSON.stringify(DEFAULT_PAINTS_DB)));
         let RYB_COLORS = RYB_BASE.map(c => ({ ...c, hex: c.baseHex, rgb: [...c.baseRgb] }));
-        let currentRotation = 0, selectedIndex = 0, activeHarmony = 'comp';
+        let currentRotation = 0, selectedIndex = 0, activeHarmony = 'comp', wheelMode = 'interactive';
         let currentLight = { r: 255, g: 255, b: 255 };
         let sampledColor = { r: 254, g: 39, b: 18, hex: "#FE2712", value: 50 };
         let isGrayscale = false, lastAiRecipe = null;
 
         async function loadPaintDatabase() {
-            const cached = localStorage.getItem(STORAGE_KEYS.PAINTS_DB);
+            const cached = safeStorageGet(localStorage, STORAGE_KEYS.PAINTS_DB);
             if (cached) {
                 try {
                     const parsed = JSON.parse(cached);
@@ -1432,8 +1098,7 @@
                         if (validatePaintDb(json)) {
                             PAINT_CATALOG = normalizePaintDb(json);
                             PAINT_CATALOG.source = json.source || "peintures_db.json (externe)";
-                            updateDatabaseStatusUI();
-                            return;
+                            updateDatabaseStatusUI(); return;
                         }
                     }
                 } catch (err) {}
@@ -1442,10 +1107,7 @@
             updateDatabaseStatusUI();
         }
 
-        function validatePaintDb(db) {
-            return db && Array.isArray(db.paints) && db.paints.length > 0 &&
-                db.paints.every(p => p.brand && p.name && (p.hex || Array.isArray(p.rgb)));
-        }
+        function validatePaintDb(db) { return db && Array.isArray(db.paints) && db.paints.length > 0 && db.paints.every(p => p.brand && p.name && (p.hex || Array.isArray(p.rgb))); }
 
         function normalizePaintDb(db) {
             db.paints = db.paints.map(p => {
@@ -1466,7 +1128,7 @@
                     if (!validatePaintDb(json)) return alert("Format JSON invalide (tableau 'paints' requis).");
                     PAINT_CATALOG = normalizePaintDb(json);
                     PAINT_CATALOG.source = `Fichier local (${file.name})`;
-                    localStorage.setItem(STORAGE_KEYS.PAINTS_DB, JSON.stringify(PAINT_CATALOG));
+                    safeStorageSet(localStorage, STORAGE_KEYS.PAINTS_DB, JSON.stringify(PAINT_CATALOG));
                     updateDatabaseStatusUI(); updateAll();
                     alert(`Base mise à jour : ${PAINT_CATALOG.paints.length} peintures chargées !`);
                 } catch (err) { alert("Erreur JSON : " + err.message); }
@@ -1484,71 +1146,59 @@
                 if (!validatePaintDb(json)) throw new Error("Schéma JSON invalide.");
                 PAINT_CATALOG = normalizePaintDb(json);
                 PAINT_CATALOG.source = "URL distante";
-                localStorage.setItem(STORAGE_KEYS.PAINTS_DB, JSON.stringify(PAINT_CATALOG));
+                safeStorageSet(localStorage, STORAGE_KEYS.PAINTS_DB, JSON.stringify(PAINT_CATALOG));
                 updateDatabaseStatusUI(); updateAll();
                 alert(`Synchronisation réussie : ${PAINT_CATALOG.paints.length} peintures chargées.`);
             } catch (err) { alert("Impossible de synchroniser : " + err.message); }
         }
 
         function resetPaintDatabase() {
-            localStorage.removeItem(STORAGE_KEYS.PAINTS_DB);
+            safeStorageRemove(localStorage, STORAGE_KEYS.PAINTS_DB);
             PAINT_CATALOG = normalizePaintDb(JSON.parse(JSON.stringify(DEFAULT_PAINTS_DB)));
             updateDatabaseStatusUI(); updateAll();
         }
 
         function exportCurrentDatabaseJson() {
             const blob = new Blob([JSON.stringify(PAINT_CATALOG, null, 2)], { type: "application/json" });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = "peintures_db.json";
-            a.click();
-            URL.revokeObjectURL(a.href);
+            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = "peintures_db.json"; a.click(); URL.revokeObjectURL(a.href);
         }
 
         function updateDatabaseStatusUI() {
-            const count = PAINT_CATALOG.paints.length;
-            const brands = [...new Set(PAINT_CATALOG.paints.map(p => p.brand))];
-            document.getElementById('db-status-label').textContent = `Base pots : ${count} réf. (${brands.length} marques)`;
-            document.getElementById('db-info-source').textContent = PAINT_CATALOG.source || "Personnalisée";
-            document.getElementById('db-info-version').textContent = PAINT_CATALOG.version || "-";
-            document.getElementById('db-info-count').textContent = count;
-            document.getElementById('db-info-brands').textContent = brands.map(b => `${b}: ${PAINT_CATALOG.paints.filter(p => p.brand === b).length}`).join(" · ");
+            const count = PAINT_CATALOG.paints.length, brands = [...new Set(PAINT_CATALOG.paints.map(p => p.brand))];
+            const dbLabel = document.getElementById('db-status-label');
+            if (dbLabel) dbLabel.textContent = `Base pots : ${count} réf. (${brands.length} marques)`;
+            const srcEl = document.getElementById('db-info-source'), verEl = document.getElementById('db-info-version'), cntEl = document.getElementById('db-info-count'), brEl = document.getElementById('db-info-brands');
+            if (srcEl) srcEl.textContent = PAINT_CATALOG.source || "Personnalisée";
+            if (verEl) verEl.textContent = PAINT_CATALOG.version || "-";
+            if (cntEl) cntEl.textContent = count;
+            if (brEl) brEl.textContent = brands.map(b => `${b}: ${PAINT_CATALOG.paints.filter(p => p.brand === b).length}`).join(" · ");
         }
 
         function rgbToHsl(r, g, b) {
-            const rn = r / 255, gn = g / 255, bn = b / 255;
-            const max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn), l = (max + min) / 2;
+            const rn = r / 255, gn = g / 255, bn = b / 255, max = Math.max(rn, gn, bn), min = Math.min(rn, gn, bn), l = (max + min) / 2;
             let h = 0, s = 0;
             if (max !== min) {
-                const d = max - min;
-                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-                if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60;
-                else if (max === gn) h = ((bn - rn) / d + 2) * 60;
-                else h = ((rn - gn) / d + 4) * 60;
+                const d = max - min; s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                if (max === rn) h = ((gn - bn) / d + (gn < bn ? 6 : 0)) * 60; else if (max === gn) h = ((bn - rn) / d + 2) * 60; else h = ((rn - gn) / d + 4) * 60;
             }
             return { h, s, l };
         }
 
         function colorDistanceRedmean(rgb1, rgb2) {
-            const rMean = (rgb1[0] + rgb2[0]) / 2;
-            const dr = rgb1[0] - rgb2[0], dg = rgb1[1] - rgb2[1], db = rgb1[2] - rgb2[2];
+            const rMean = (rgb1[0] + rgb2[0]) / 2, dr = rgb1[0] - rgb2[0], dg = rgb1[1] - rgb2[1], db = rgb1[2] - rgb2[2];
             return Math.sqrt((2 + rMean / 256) * dr * dr + 4 * dg * dg + (2 + (255 - rMean) / 256) * db * db);
         }
 
         function findClosestPaintsByBrand(r, g, b) {
-            const target = [r, g, b], targetHsl = rgbToHsl(r, g, b);
-            const brands = [...new Set(PAINT_CATALOG.paints.map(p => p.brand))];
+            const target = [r, g, b], targetHsl = rgbToHsl(r, g, b), brands = [...new Set(PAINT_CATALOG.paints.map(p => p.brand))];
             const bestCandidates = {}, MAX_RELEVANCE_SCORE = 290;
 
             PAINT_CATALOG.paints.forEach(paint => {
-                const redmeanDist = colorDistanceRedmean(target, paint.rgb);
-                const paintHsl = rgbToHsl(paint.rgb[0], paint.rgb[1], paint.rgb[2]);
-                let dh = Math.abs(targetHsl.h - paintHsl.h);
-                if (dh > 180) dh = 360 - dh;
+                const redmeanDist = colorDistanceRedmean(target, paint.rgb), paintHsl = rgbToHsl(paint.rgb[0], paint.rgb[1], paint.rgb[2]);
+                let dh = Math.abs(targetHsl.h - paintHsl.h); if (dh > 180) dh = 360 - dh;
                 let huePenalty = 0;
                 if (targetHsl.s > 0.12 && paintHsl.s > 0.12) huePenalty = (dh / 180) * 250 * Math.min(1, Math.sqrt(targetHsl.s * paintHsl.s) * 1.4);
-                const satPenalty = Math.abs(targetHsl.s - paintHsl.s) * 140;
-                const score = redmeanDist + huePenalty + satPenalty;
+                const satPenalty = Math.abs(targetHsl.s - paintHsl.s) * 140, score = redmeanDist + huePenalty + satPenalty;
                 if (!bestCandidates[paint.brand] || score < bestCandidates[paint.brand].score) bestCandidates[paint.brand] = { paint, paintHsl, dh, score };
             });
 
@@ -1557,9 +1207,7 @@
                 const cand = bestCandidates[brand];
                 if (!cand) { results[brand] = { paint: null, score: Infinity }; return; }
                 const invalidHueMismatch = (targetHsl.s > 0.25 && cand.paintHsl.s > 0.25 && cand.dh > 70);
-                results[brand] = (cand.score > MAX_RELEVANCE_SCORE || invalidHueMismatch)
-                    ? { paint: null, score: cand.score }
-                    : { paint: cand.paint, score: cand.score };
+                results[brand] = (cand.score > MAX_RELEVANCE_SCORE || invalidHueMismatch) ? { paint: null, score: cand.score } : { paint: cand.paint, score: cand.score };
             });
             return results;
         }
@@ -1575,26 +1223,36 @@
                     row.innerHTML = `<span class="paint-brand">${escapeHtml(brand)} :</span><span class="paint-none">Aucune correspondance proche</span>`;
                 } else {
                     const refTxt = pot.ref ? ` (${pot.ref})` : '';
-                    row.innerHTML = `
-                        <span class="paint-brand">${escapeHtml(brand)} :</span>
-                        <span class="paint-name" title="${escapeHtml(pot.range)} · Cliquer pour copier ${pot.hex} (à coller dans le Convertisseur ou votre carnet de recettes)" style="cursor:pointer;" onclick="copyHex('${pot.hex}')">
-                            <span>${escapeHtml(pot.name)}${escapeHtml(refTxt)}</span>
-                            <span class="pot-dot" style="background:${pot.hex};"></span>
-                        </span>`;
+                    row.innerHTML = `<span class="paint-brand">${escapeHtml(brand)} :</span><span class="paint-name" title="${escapeHtml(pot.range)} · Cliquer pour copier ${pot.hex} (à coller dans le Convertisseur ou votre carnet de recettes)" style="cursor:pointer;" onclick="copyHex('${pot.hex}')"><span>${escapeHtml(pot.name)}${escapeHtml(refTxt)}</span><span class="pot-dot" style="background:${pot.hex};"></span></span>`;
                 }
                 container.appendChild(row);
             });
         }
 
+        function loadWheelModePreference() {
+            const saved = safeStorageGet(localStorage, STORAGE_KEYS.WHEEL_MODE);
+            setWheelMode(saved === 'classic' ? 'classic' : 'interactive', false);
+        }
+
+        function setWheelMode(mode, persist = true) {
+            wheelMode = mode === 'classic' ? 'classic' : 'interactive';
+            if (persist) safeStorageSet(localStorage, STORAGE_KEYS.WHEEL_MODE, wheelMode);
+            document.getElementById('wheel-mode-classic').classList.toggle('active', wheelMode === 'classic');
+            document.getElementById('wheel-mode-interactive').classList.toggle('active', wheelMode === 'interactive');
+            const instr = document.getElementById('wheel-instructions');
+            if (instr) instr.textContent = wheelMode === 'interactive' ? "Glissez autour de l'anneau coloré ou touchez un secteur." : "Faites glisser le disque central ou touchez un quartier.";
+        }
+
         async function initApp() {
             await loadPaintDatabase();
             loadGeminiStatusUI();
+            loadWheelModePreference();
             initWheel();
         }
 
         function initWheel() {
-            const baseG = document.getElementById('base-wheel');
-            baseG.innerHTML = '';
+            const sectorsG = document.getElementById('wheel-sectors'), dotsG = document.getElementById('wheel-dots');
+            sectorsG.innerHTML = ''; dotsG.innerHTML = '';
             const total = 12, arcAngle = 360 / total, rInner = 140, rOuter = 200;
 
             for (let i = 0; i < total; i++) {
@@ -1610,83 +1268,117 @@
                 path.setAttribute("d", d); path.setAttribute("fill", RYB_COLORS[i].hex);
                 path.setAttribute("id", `wheel-sector-${i}`); path.setAttribute("stroke", "#12141a");
                 path.setAttribute("stroke-width", "2"); path.style.cursor = "pointer";
-                path.addEventListener('click', () => rotateToIndex(i));
-                baseG.appendChild(path);
+                path.addEventListener('click', () => { if (Date.now() - lastWheelDragTime < 80) return; rotateToIndex(i); });
+                sectorsG.appendChild(path);
 
                 const midAngle = (i * arcAngle - 90) * Math.PI / 180;
                 const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                dot.setAttribute("cx", (rOuter - 16) * Math.cos(midAngle));
-                dot.setAttribute("cy", (rOuter - 16) * Math.sin(midAngle));
+                dot.setAttribute("cx", (rOuter - 16) * Math.cos(midAngle)); dot.setAttribute("cy", (rOuter - 16) * Math.sin(midAngle));
                 dot.setAttribute("r", RYB_COLORS[i].type === 'Primaire' ? 4 : (RYB_COLORS[i].type === 'Secondaire' ? 3 : 1.5));
-                dot.setAttribute("fill", "#ffffff"); dot.setAttribute("opacity", "0.85");
-                baseG.appendChild(dot);
+                dot.setAttribute("fill", "#ffffff"); dot.setAttribute("opacity", "0.85"); dot.style.pointerEvents = "none";
+                dotsG.appendChild(dot);
             }
             drawDiscMarkings(); updateAll(); initDropZone(); initCanvasZoomAndLens();
         }
 
+        function highlightActiveSector() {
+            const sectorsG = document.getElementById('wheel-sectors');
+            if (!sectorsG) return;
+            for (let i = 0; i < 12; i++) {
+                const sec = document.getElementById(`wheel-sector-${i}`);
+                if (!sec) continue;
+                if (i === selectedIndex) { sec.setAttribute("stroke", "#ffffff"); sec.setAttribute("stroke-width", "2.8"); sectorsG.appendChild(sec); }
+                else { sec.setAttribute("stroke", "#12141a"); sec.setAttribute("stroke-width", "2"); }
+            }
+        }
+
         function drawDiscMarkings() {
-            const discG = document.getElementById('disc-markings');
-            discG.innerHTML = '';
-            [
-                { angle: 180, color: '#38bdf8', r: 5 }, { angle: 120, color: '#a855f7', r: 4 },
-                { angle: 240, color: '#a855f7', r: 4 }, { angle: 90, color: '#ec4899', r: 3.5 },
-                { angle: 270, color: '#ec4899', r: 3.5 }, { angle: 30, color: '#10b981', r: 3 },
-                { angle: 330, color: '#10b981', r: 3 }
-            ].forEach(h => {
+            const discG = document.getElementById('disc-markings'); discG.innerHTML = '';
+            [{ angle: 180, color: '#38bdf8', r: 5 }, { angle: 120, color: '#a855f7', r: 4 }, { angle: 240, color: '#a855f7', r: 4 }, { angle: 90, color: '#ec4899', r: 3.5 }, { angle: 270, color: '#ec4899', r: 3.5 }, { angle: 30, color: '#10b981', r: 3 }, { angle: 330, color: '#10b981', r: 3 }].forEach(h => {
                 const rad = (h.angle - 90) * Math.PI / 180;
                 const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-                c.setAttribute("cx", 125 * Math.cos(rad)); c.setAttribute("cy", 125 * Math.sin(rad));
-                c.setAttribute("r", h.r); c.setAttribute("fill", h.color); discG.appendChild(c);
-
+                c.setAttribute("cx", 125 * Math.cos(rad)); c.setAttribute("cy", 125 * Math.sin(rad)); c.setAttribute("r", h.r); c.setAttribute("fill", h.color); discG.appendChild(c);
                 const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-                line.setAttribute("x1", 35 * Math.cos(rad)); line.setAttribute("y1", 35 * Math.sin(rad));
-                line.setAttribute("x2", 115 * Math.cos(rad)); line.setAttribute("y2", 115 * Math.sin(rad));
-                line.setAttribute("stroke", h.color); line.setAttribute("stroke-width", "1");
-                line.setAttribute("stroke-dasharray", "3 3"); line.setAttribute("opacity", "0.4");
-                discG.appendChild(line);
+                line.setAttribute("x1", 35 * Math.cos(rad)); line.setAttribute("y1", 35 * Math.sin(rad)); line.setAttribute("x2", 115 * Math.cos(rad)); line.setAttribute("y2", 115 * Math.sin(rad));
+                line.setAttribute("stroke", h.color); line.setAttribute("stroke-width", "1"); line.setAttribute("stroke-dasharray", "3 3"); line.setAttribute("opacity", "0.4"); discG.appendChild(line);
             });
         }
 
-        let isDragging = false, startAngle = 0;
+        let isDragging = false, startAngle = 0, dragTargetType = 'disc', dragStartX = 0, dragStartY = 0;
+        let wheelGestureLocked = false, wheelTouchCancelled = false, didWheelDrag = false, activeWheelPointerId = null, lastWheelDragTime = 0;
         const wrapper = document.getElementById('wheel-wrapper');
 
-        function getAngle(e) {
-            const rect = wrapper.getBoundingClientRect();
-            const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            let deg = Math.atan2(clientY - cy, clientX - cx) * 180 / Math.PI + 90;
-            return deg < 0 ? deg + 360 : deg;
+        function getWheelMetrics(e) {
+            const rect = wrapper.getBoundingClientRect(), cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX, clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            const dx = clientX - cx, dy = clientY - cy, rPx = Math.hypot(dx, dy), distSvg = rPx * (420 / Math.max(1, rect.width));
+            let deg = Math.atan2(dy, dx) * 180 / Math.PI + 90; if (deg < 0) deg += 360;
+            return { clientX, clientY, dx, dy, rPx, distSvg, deg };
         }
+        function getAngle(e) { return getWheelMetrics(e).deg; }
 
         wrapper.addEventListener('pointerdown', (e) => {
-            isDragging = true; startAngle = getAngle(e) - currentRotation;
-            try { wrapper.setPointerCapture(e.pointerId); } catch (err) {}
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            const m = getWheelMetrics(e), onRing = (m.distSvg >= 134 && m.distSvg <= 208), onDisc = (m.distSvg < 134);
+            if (!onRing && !onDisc) return;
+            activeWheelPointerId = e.pointerId; dragStartX = m.clientX; dragStartY = m.clientY; didWheelDrag = false; wheelTouchCancelled = false;
+            if (wheelMode === 'interactive' && onRing) dragTargetType = 'ring';
+            else { dragTargetType = 'disc'; startAngle = m.deg - currentRotation; }
+
+            if (e.pointerType === 'mouse') {
+                isDragging = true; wheelGestureLocked = true; wrapper.classList.add('wheel-dragging');
+                try { wrapper.setPointerCapture(e.pointerId); } catch (err) {}
+            } else { isDragging = false; wheelGestureLocked = false; }
         });
+
         wrapper.addEventListener('pointermove', (e) => {
+            if (activeWheelPointerId !== e.pointerId || wheelTouchCancelled) return;
+            const m = getWheelMetrics(e), mx = m.clientX - dragStartX, my = m.clientY - dragStartY, moveDist = Math.hypot(mx, my);
+            if (e.pointerType !== 'mouse' && !wheelGestureLocked) {
+                if (moveDist < 6) return;
+                const rSafe = Math.max(1, m.rPx), tangential = Math.abs((-m.dy * mx + m.dx * my) / rSafe), radial = Math.abs((m.dx * mx + m.dy * my) / rSafe);
+                const validZone = (wheelMode === 'interactive') ? (dragTargetType === 'ring' || dragTargetType === 'disc') : (dragTargetType === 'disc');
+                if (validZone && tangential > radial * 0.9 && (Math.abs(mx) > 4 || tangential > 12)) {
+                    wheelGestureLocked = true; isDragging = true; didWheelDrag = true; wrapper.classList.add('wheel-dragging');
+                    try { wrapper.setPointerCapture(e.pointerId); } catch (err) {}
+                    if (dragTargetType === 'disc') startAngle = m.deg - currentRotation;
+                } else { wheelTouchCancelled = true; isDragging = false; return; }
+            }
             if (!isDragging) return;
-            currentRotation = (getAngle(e) - startAngle) % 360;
-            if (currentRotation < 0) currentRotation += 360;
+            if (e.cancelable) e.preventDefault();
+            if (moveDist > 4) didWheelDrag = true;
+            if (wheelMode === 'interactive' && dragTargetType === 'ring') currentRotation = m.deg;
+            else { currentRotation = (m.deg - startAngle) % 360; if (currentRotation < 0) currentRotation += 360; }
             document.getElementById('rotatable-disc').setAttribute('transform', `rotate(${currentRotation})`);
             const newIndex = Math.floor(((currentRotation + 15) % 360) / 30) % 12;
             if (newIndex !== selectedIndex) { selectedIndex = newIndex; updateAll(); }
         });
-        wrapper.addEventListener('pointerup', () => { if (isDragging) { isDragging = false; snapWheel(); } });
-        wrapper.addEventListener('pointercancel', () => { if (isDragging) { isDragging = false; snapWheel(); } });
+
+        function finishWheelPointer(e) {
+            if (activeWheelPointerId !== e.pointerId) return;
+            const wasDragging = isDragging, wasDragged = didWheelDrag;
+            isDragging = false; wheelGestureLocked = false; wheelTouchCancelled = false; activeWheelPointerId = null;
+            wrapper.classList.remove('wheel-dragging');
+            try { if (wrapper.hasPointerCapture(e.pointerId)) wrapper.releasePointerCapture(e.pointerId); } catch (err) {}
+            if (wasDragging) { if (wasDragged) lastWheelDragTime = Date.now(); snapWheel(); }
+        }
+        wrapper.addEventListener('pointerup', finishWheelPointer);
+        wrapper.addEventListener('pointercancel', finishWheelPointer);
 
         function snapWheel() {
             currentRotation = (Math.round(currentRotation / 30) * 30 % 360 + 360) % 360;
             document.getElementById('rotatable-disc').setAttribute('transform', `rotate(${currentRotation})`);
-            selectedIndex = Math.floor(((currentRotation + 15) % 360) / 30) % 12;
-            updateAll();
+            const snappedIndex = Math.floor(((currentRotation + 15) % 360) / 30) % 12;
+            if (snappedIndex !== selectedIndex) { selectedIndex = snappedIndex; updateAll(); }
         }
         function rotateToIndex(idx) {
-            selectedIndex = ((idx % 12) + 12) % 12;
-            currentRotation = (selectedIndex * 30) % 360;
+            selectedIndex = ((idx % 12) + 12) % 12; currentRotation = (selectedIndex * 30) % 360;
             document.getElementById('rotatable-disc').setAttribute('transform', `rotate(${currentRotation})`);
             updateAll();
         }
         function stepWheel(direction) { let nextIndex = (selectedIndex + direction) % 12; if (nextIndex < 0) nextIndex += 12; rotateToIndex(nextIndex); }
+        function invertWheelOpposite() { rotateToIndex((selectedIndex + 6) % 12); }
+
         function setHarmony(type, btnEl) {
             activeHarmony = type;
             document.querySelectorAll('.tabs .tab-btn').forEach(btn => btn.classList.remove('active'));
@@ -1703,8 +1395,7 @@
                 const g = Math.max(0, Math.min(255, Math.round((gray + (base[1] - gray) * sat) * lum)));
                 const b = Math.max(0, Math.min(255, Math.round((gray + (base[2] - gray) * sat) * lum)));
                 RYB_COLORS[i].rgb = [r, g, b]; RYB_COLORS[i].hex = rgbToHex(r, g, b);
-                const sector = document.getElementById(`wheel-sector-${i}`);
-                if (sector) sector.setAttribute('fill', RYB_COLORS[i].hex);
+                const sector = document.getElementById(`wheel-sector-${i}`); if (sector) sector.setAttribute('fill', RYB_COLORS[i].hex);
             }
             updateAll();
         }
@@ -1719,17 +1410,13 @@
             document.getElementById('color-name').textContent = current.name;
             document.getElementById('color-cat').textContent = `Couleur ${current.type}`;
             mainHexEl.textContent = current.hex;
+            highlightActiveSector();
             renderPaintEquivalences(current.rgb[0], current.rgb[1], current.rgb[2]);
             updateShades(current); updateHarmonies(); updateMixUI(); updateOSL();
         }
         function updateShades(color) {
             const container = document.getElementById('shades-container'); container.innerHTML = '';
-            [
-                { name: "Pur", color: color.rgb },
-                { name: "+ Blanc", color: blendRGB(color.rgb, [255, 255, 255], 0.4) },
-                { name: "+ Gris", color: blendRGB(color.rgb, [128, 128, 128], 0.35) },
-                { name: "+ Noir", color: blendRGB(color.rgb, [20, 20, 20], 0.45) }
-            ].forEach(v => {
+            [{ name: "Pur", color: color.rgb }, { name: "+ Blanc", color: blendRGB(color.rgb, [255, 255, 255], 0.4) }, { name: "+ Gris", color: blendRGB(color.rgb, [128, 128, 128], 0.35) }, { name: "+ Noir", color: blendRGB(color.rgb, [20, 20, 20], 0.45) }].forEach(v => {
                 const hex = rgbToHex(v.color[0], v.color[1], v.color[2]), box = document.createElement('div');
                 box.className = 'color-box';
                 box.innerHTML = `<div class="swatch" style="background-color:${hex}" title="Cliquer pour copier ${hex} (à coller dans le Convertisseur ou votre carnet de recettes)" onclick="copyHex('${hex}')"></div><span class="color-label">${v.name}</span><span class="color-hex">${hex}</span>`;
@@ -1745,8 +1432,7 @@
             else if (activeHarmony === 'tetrad') indices = [selectedIndex, (selectedIndex + 3) % 12, (selectedIndex + 6) % 12, (selectedIndex + 9) % 12];
             else indices = [(selectedIndex + 11) % 12, selectedIndex, (selectedIndex + 1) % 12];
             indices.forEach(idx => {
-                const c = RYB_COLORS[idx], box = document.createElement('div');
-                box.className = 'color-box';
+                const c = RYB_COLORS[idx], box = document.createElement('div'); box.className = 'color-box';
                 box.innerHTML = `<div class="swatch" style="background-color:${c.hex}" title="Cliquer pour copier ${c.hex} (à coller dans le Convertisseur ou votre carnet de recettes)" onclick="copyHex('${c.hex}')"></div><span class="color-label">${c.name}</span><span class="color-hex">${c.hex}</span>`;
                 container.appendChild(box);
             });
@@ -1767,9 +1453,7 @@
             resultSwatch.title = `Cliquer pour copier ${hex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
             resultSwatch.onclick = () => copyHex(hex);
             document.getElementById('mix-hex').textContent = hex;
-            document.getElementById('mix-desc').textContent = Math.abs(ratio - 0.5) < 0.15
-                ? "Gris chromatique neutre"
-                : `Nuance rompue à dominante ${RYB_COLORS[ratio < 0.5 ? selectedIndex : (selectedIndex + 6) % 12].name}`;
+            document.getElementById('mix-desc').textContent = Math.abs(ratio - 0.5) < 0.15 ? "Gris chromatique neutre" : `Nuance rompue à dominante ${RYB_COLORS[ratio < 0.5 ? selectedIndex : (selectedIndex + 6) % 12].name}`;
         }
         function blendRGB(c1, c2, f) { return [Math.round(c1[0] * (1 - f) + c2[0] * f), Math.round(c1[1] * (1 - f) + c2[1] * f), Math.round(c1[2] * (1 - f) + c2[2] * f)]; }
         function subtractiveMix(rgb1, rgb2, t) {
@@ -1780,42 +1464,30 @@
         function hexToRgb(hex) { const c = hex.replace('#', ''); return { r: parseInt(c.substring(0, 2), 16) || 0, g: parseInt(c.substring(2, 4), 16) || 0, b: parseInt(c.substring(4, 6), 16) || 0 }; }
         function copyHex(hex) {
             if (!hex || !hex.startsWith('#')) return;
-            navigator.clipboard.writeText(hex);
+            if (navigator.clipboard) navigator.clipboard.writeText(hex).catch(() => {});
             const badge = document.getElementById('current-angle'), oldText = badge.textContent;
             badge.textContent = "Copié !"; badge.style.background = "#10b981";
             setTimeout(() => { badge.textContent = oldText; badge.style.background = "#2d3748"; }, 900);
             suiteShowToast(`HEX ${hex} copié`);
         }
 
-        function selectLight(btn, hex) {
-            document.querySelectorAll('.btn-light').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active'); currentLight = hexToRgb(hex); updateOSL();
-        }
+        function selectLight(btn, hex) { document.querySelectorAll('.btn-light').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentLight = hexToRgb(hex); updateOSL(); }
         function updateOSL() {
             const surface = RYB_COLORS[selectedIndex].rgb;
-            const resR = Math.round((surface[0] / 255) * (currentLight.r / 255) * 255);
-            const resG = Math.round((surface[1] / 255) * (currentLight.g / 255) * 255);
-            const resB = Math.round((surface[2] / 255) * (currentLight.b / 255) * 255);
-            const resHex = rgbToHex(resR, resG, resB);
-            const lightHex = rgbToHex(currentLight.r, currentLight.g, currentLight.b);
+            const resR = Math.round((surface[0] / 255) * (currentLight.r / 255) * 255), resG = Math.round((surface[1] / 255) * (currentLight.g / 255) * 255), resB = Math.round((surface[2] / 255) * (currentLight.b / 255) * 255);
+            const resHex = rgbToHex(resR, resG, resB), lightHex = rgbToHex(currentLight.r, currentLight.g, currentLight.b);
             const pigEl = document.getElementById('osl-pigment-swatch'), lightEl = document.getElementById('osl-light-swatch'), resEl = document.getElementById('osl-result-swatch');
-            pigEl.style.backgroundColor = RYB_COLORS[selectedIndex].hex;
-            pigEl.title = `Cliquer pour copier ${RYB_COLORS[selectedIndex].hex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
-            lightEl.style.backgroundColor = lightHex;
-            lightEl.title = `Cliquer pour copier ${lightHex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
-            resEl.style.backgroundColor = resHex;
-            resEl.dataset.hex = resHex;
-            resEl.title = `Cliquer pour copier ${resHex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
-            const adviceBox = document.getElementById('osl-advice');
-            const lum = resR * 0.299 + resG * 0.587 + resB * 0.114, baseLum = surface[0] * 0.299 + surface[1] * 0.587 + surface[2] * 0.114;
+            pigEl.style.backgroundColor = RYB_COLORS[selectedIndex].hex; pigEl.title = `Cliquer pour copier ${RYB_COLORS[selectedIndex].hex}`;
+            lightEl.style.backgroundColor = lightHex; lightEl.title = `Cliquer pour copier ${lightHex}`;
+            resEl.style.backgroundColor = resHex; resEl.dataset.hex = resHex; resEl.title = `Cliquer pour copier ${resHex}`;
+            const adviceBox = document.getElementById('osl-advice'), lum = resR * 0.299 + resG * 0.587 + resB * 0.114, baseLum = surface[0] * 0.299 + surface[1] * 0.587 + surface[2] * 0.114;
             if (lum < 35 && baseLum > 60) adviceBox.innerHTML = `Absorption quasi-totale : peignez la zone vers une ombre sombre / brun désaturé (${resHex}).`;
             else if (lum >= baseLum * 0.75) adviceBox.innerHTML = `Forte réflexion : rehauts nets en ${resHex} allant vers le blanc pur sur l'arête.`;
             else adviceBox.innerHTML = `Filtrage partiel : appliquez un glacis intermédiaire (${resHex}) entre l'ombre et la lumière incidente.`;
             renderSphere(surface, [resR, resG, resB]);
         }
         function renderSphere(surface, result) {
-            const canvas = document.getElementById('osl-canvas'), ctx = canvas.getContext('2d');
-            const cx = canvas.width / 2, cy = canvas.height / 2, r = canvas.width / 2 - 4;
+            const canvas = document.getElementById('osl-canvas'), ctx = canvas.getContext('2d'), cx = canvas.width / 2, cy = canvas.height / 2, r = canvas.width / 2 - 4;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             const grad = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.05, cx, cy, r);
             grad.addColorStop(0, `rgb(${Math.min(255, Math.round(result[0] * 0.5 + 127.5))}, ${Math.min(255, Math.round(result[1] * 0.5 + 127.5))}, ${Math.min(255, Math.round(result[2] * 0.5 + 127.5))})`);
@@ -1825,8 +1497,7 @@
             ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
         }
 
-        let refImage = new Image(), canvasZoom = 1, panX = 0, panY = 0, isPanning = false;
-        let panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0, didPanDrag = false;
+        let refImage = new Image(), canvasZoom = 1, panX = 0, panY = 0, isPanning = false, panStartX = 0, panStartY = 0, panOriginX = 0, panOriginY = 0, didPanDrag = false;
         const activePointers = new Map();
         let pinchStartDist = 0, pinchStartZoom = 1, pinchStartMidX = 0, pinchStartMidY = 0, pinchStartPanX = 0, pinchStartPanY = 0;
 
@@ -1857,10 +1528,8 @@
             if (!refImage || !refImage.width) return;
             const canvas = document.getElementById('ref-canvas'), ctx = canvas.getContext('2d'), vp = document.getElementById('viewport-wrapper');
             const scale = Math.min(1, Math.max(240, vp.clientWidth || 340) / refImage.width);
-            canvas.width = Math.max(1, Math.round(refImage.width * scale));
-            canvas.height = Math.max(1, Math.round(refImage.height * scale));
-            ctx.filter = isGrayscale ? 'grayscale(100%)' : 'none';
-            ctx.drawImage(refImage, 0, 0, canvas.width, canvas.height);
+            canvas.width = Math.max(1, Math.round(refImage.width * scale)); canvas.height = Math.max(1, Math.round(refImage.height * scale));
+            ctx.filter = isGrayscale ? 'grayscale(100%)' : 'none'; ctx.drawImage(refImage, 0, 0, canvas.width, canvas.height);
         }
         function clampPan() {
             const vp = document.getElementById('viewport-wrapper'), canvas = document.getElementById('ref-canvas');
@@ -1875,20 +1544,14 @@
             document.getElementById('ref-canvas').style.transform = `translate(${panX.toFixed(1)}px, ${panY.toFixed(1)}px) scale(${canvasZoom.toFixed(3)})`;
             document.getElementById('zoom-badge').textContent = `Zoom x${canvasZoom.toFixed(1)}`;
         }
-        function resetImageZoom() {
-            canvasZoom = 1; panX = 0; panY = 0; isPanning = false; activePointers.clear();
-            document.getElementById('viewport-wrapper').classList.remove('panning'); updateImageTransform();
-        }
+        function resetImageZoom() { canvasZoom = 1; panX = 0; panY = 0; isPanning = false; activePointers.clear(); document.getElementById('viewport-wrapper').classList.remove('panning'); updateImageTransform(); }
         function updateMagnifierLens(e) {
-            const vpWrapper = document.getElementById('viewport-wrapper'), canvas = document.getElementById('ref-canvas');
-            const lens = document.getElementById('zoom-lens'), lensCtx = document.getElementById('lens-canvas').getContext('2d');
+            const vpWrapper = document.getElementById('viewport-wrapper'), canvas = document.getElementById('ref-canvas'), lens = document.getElementById('zoom-lens'), lensCtx = document.getElementById('lens-canvas').getContext('2d');
             if (isPanning || activePointers.size > 0 || !canvas.width) { lens.style.display = 'none'; return; }
             const rect = canvas.getBoundingClientRect(), wrapRect = vpWrapper.getBoundingClientRect();
             if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) { lens.style.display = 'none'; return; }
             const lensSize = 105, halfLens = lensSize / 2;
-            lens.style.display = 'block';
-            lens.style.left = `${e.clientX - wrapRect.left - halfLens}px`;
-            lens.style.top = `${e.clientY - wrapRect.top - halfLens}px`;
+            lens.style.display = 'block'; lens.style.left = `${e.clientX - wrapRect.left - halfLens}px`; lens.style.top = `${e.clientY - wrapRect.top - halfLens}px`;
             const srcX = Math.max(0, Math.min(canvas.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width)));
             const srcY = Math.max(0, Math.min(canvas.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height)));
             const winSize = 21, sx0 = srcX - 10, sy0 = srcY - 10, cx = Math.max(0, sx0), cy = Math.max(0, sy0);
@@ -1901,18 +1564,16 @@
             if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
             const x = Math.max(0, Math.min(canvas.width - 1, Math.floor(((e.clientX - rect.left) / rect.width) * canvas.width)));
             const y = Math.max(0, Math.min(canvas.height - 1, Math.floor(((e.clientY - rect.top) / rect.height) * canvas.height)));
-            const pixel = canvas.getContext('2d').getImageData(x, y, 1, 1).data;
-            const hex = rgbToHex(pixel[0], pixel[1], pixel[2]), lum = Math.round((pixel[0] * 0.299 + pixel[1] * 0.587 + pixel[2] * 0.114) / 255 * 100);
+            const pixel = canvas.getContext('2d').getImageData(x, y, 1, 1).data, hex = rgbToHex(pixel[0], pixel[1], pixel[2]), lum = Math.round((pixel[0] * 0.299 + pixel[1] * 0.587 + pixel[2] * 0.114) / 255 * 100);
             sampledColor = { r: pixel[0], g: pixel[1], b: pixel[2], hex, value: lum };
             const sampleSwatch = document.getElementById('ref-sample-swatch');
-            sampleSwatch.style.backgroundColor = hex;
-            sampleSwatch.title = `Cliquer pour copier ${hex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
+            sampleSwatch.style.backgroundColor = hex; sampleSwatch.title = `Cliquer pour copier ${hex} (à coller dans le Convertisseur ou votre carnet de recettes)`;
             document.getElementById('ref-sample-name').textContent = hex;
             document.getElementById('ref-sample-value').textContent = `Valeur : ${lum}%`;
             document.getElementById('meter-fill').style.width = `${lum}%`;
             document.getElementById('ref-sample-stage').textContent = `Zone : ${lum < 25 ? "Ombre profonde / Creux" : lum < 50 ? "Demi-teinte d'ombre" : lum > 75 ? "Lumière vive / Rehaut" : "Teinte de base"}`;
             const closestByBrand = findClosestPaintsByBrand(pixel[0], pixel[1], pixel[2]);
-            const validPots = Object.keys(closestByBrand).filter(b => closestByBrand[b].paint !== null).slice(0, 3).map(b => `${b}: ${closestByBrand[b].paint.name}`);
+            const validPots = Object.keys(closestByBrand).filter(b => closestByBrand[b].paint !== null).slice(0, 4).map(b => `${b}: ${closestByBrand[b].paint.name}`);
             document.getElementById('ref-sample-pot').textContent = validPots.length > 0 ? validPots.join(' · ') : "Aucune correspondance proche dans la base";
         }
         function initCanvasZoomAndLens() {
@@ -1922,9 +1583,7 @@
                 e.preventDefault();
                 const oldZoom = canvasZoom, newZoom = Math.max(0.75, Math.min(4, oldZoom * (e.deltaY < 0 ? 1.18 : 1 / 1.18)));
                 if (Math.abs(newZoom - oldZoom) < 0.001) return;
-                const wrapRect = vpWrapper.getBoundingClientRect();
-                const mx = e.clientX - (wrapRect.left + wrapRect.width / 2), my = e.clientY - (wrapRect.top + wrapRect.height / 2);
-                const ratio = newZoom / oldZoom;
+                const wrapRect = vpWrapper.getBoundingClientRect(), mx = e.clientX - (wrapRect.left + wrapRect.width / 2), my = e.clientY - (wrapRect.top + wrapRect.height / 2), ratio = newZoom / oldZoom;
                 panX = mx - (mx - panX) * ratio; panY = my - (my - panY) * ratio; canvasZoom = newZoom;
                 updateImageTransform(); updateMagnifierLens(e);
             }, { passive: false });
@@ -1932,23 +1591,19 @@
                 if (e.pointerType === 'mouse' && e.button !== 0 && e.button !== 1 && e.button !== 2) return;
                 try { vpWrapper.setPointerCapture(e.pointerId); } catch (err) {}
                 activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, button: e.button });
-                if (activePointers.size === 1) {
-                    isPanning = true; didPanDrag = false; panStartX = e.clientX; panStartY = e.clientY; panOriginX = panX; panOriginY = panY;
-                } else if (activePointers.size === 2) {
+                if (activePointers.size === 1) { isPanning = true; didPanDrag = false; panStartX = e.clientX; panStartY = e.clientY; panOriginX = panX; panOriginY = panY; }
+                else if (activePointers.size === 2) {
                     isPanning = false; didPanDrag = true; vpWrapper.classList.remove('panning'); lens.style.display = 'none';
                     const [p1, p2] = Array.from(activePointers.values()), wrapRect = vpWrapper.getBoundingClientRect();
-                    pinchStartDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)); pinchStartZoom = canvasZoom;
-                    pinchStartPanX = panX; pinchStartPanY = panY;
-                    pinchStartMidX = ((p1.x + p2.x) / 2) - (wrapRect.left + wrapRect.width / 2);
-                    pinchStartMidY = ((p1.y + p2.y) / 2) - (wrapRect.top + wrapRect.height / 2);
+                    pinchStartDist = Math.max(10, Math.hypot(p2.x - p1.x, p2.y - p1.y)); pinchStartZoom = canvasZoom; pinchStartPanX = panX; pinchStartPanY = panY;
+                    pinchStartMidX = ((p1.x + p2.x) / 2) - (wrapRect.left + wrapRect.width / 2); pinchStartMidY = ((p1.y + p2.y) / 2) - (wrapRect.top + wrapRect.height / 2);
                 }
             });
             vpWrapper.addEventListener('pointermove', (e) => {
                 if (activePointers.has(e.pointerId)) {
                     activePointers.set(e.pointerId, { ...activePointers.get(e.pointerId), x: e.clientX, y: e.clientY });
                     if (activePointers.size === 2) {
-                        const [p1, p2] = Array.from(activePointers.values()), dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
-                        const wrapRect = vpWrapper.getBoundingClientRect();
+                        const [p1, p2] = Array.from(activePointers.values()), dist = Math.hypot(p2.x - p1.x, p2.y - p1.y), wrapRect = vpWrapper.getBoundingClientRect();
                         const midX = ((p1.x + p2.x) / 2) - (wrapRect.left + wrapRect.width / 2), midY = ((p1.y + p2.y) / 2) - (wrapRect.top + wrapRect.height / 2);
                         const newZoom = Math.max(0.75, Math.min(4, pinchStartZoom * (dist / pinchStartDist)));
                         const dx = (pinchStartMidX - pinchStartPanX) / pinchStartZoom, dy = (pinchStartMidY - pinchStartPanY) / pinchStartZoom;
@@ -1962,27 +1617,17 @@
             });
             const handlePointerEnd = (e) => {
                 if (!activePointers.has(e.pointerId)) return;
-                const pointerInfo = activePointers.get(e.pointerId);
-                const wasSingleTap = (activePointers.size === 1 && !didPanDrag && e.type === 'pointerup' && (e.pointerType !== 'mouse' || pointerInfo.button === 0));
+                const pointerInfo = activePointers.get(e.pointerId), wasSingleTap = (activePointers.size === 1 && !didPanDrag && e.type === 'pointerup' && (e.pointerType !== 'mouse' || pointerInfo.button === 0));
                 activePointers.delete(e.pointerId);
                 try { if (vpWrapper.hasPointerCapture(e.pointerId)) vpWrapper.releasePointerCapture(e.pointerId); } catch (err) {}
-                if (activePointers.size === 1) {
-                    const [rem] = activePointers.values(); isPanning = true; didPanDrag = true; panStartX = rem.x; panStartY = rem.y; panOriginX = panX; panOriginY = panY;
-                } else {
-                    isPanning = false; vpWrapper.classList.remove('panning');
-                    if (wasSingleTap) samplePixelFromEvent(e);
-                    didPanDrag = false;
-                    if (e.pointerType === 'mouse' && e.type === 'pointerup') updateMagnifierLens(e);
-                }
+                if (activePointers.size === 1) { const [rem] = activePointers.values(); isPanning = true; didPanDrag = true; panStartX = rem.x; panStartY = rem.y; panOriginX = panX; panOriginY = panY; }
+                else { isPanning = false; vpWrapper.classList.remove('panning'); if (wasSingleTap) samplePixelFromEvent(e); didPanDrag = false; if (e.pointerType === 'mouse' && e.type === 'pointerup') updateMagnifierLens(e); }
             };
             vpWrapper.addEventListener('pointerup', handlePointerEnd);
             vpWrapper.addEventListener('pointercancel', handlePointerEnd);
             vpWrapper.addEventListener('pointerleave', () => { if (activePointers.size === 0) lens.style.display = 'none'; });
             let resizeTimer = null;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => { if (refImage && refImage.width) { if (canvasZoom === 1) renderRefCanvas(); updateImageTransform(); } }, 150);
-            });
+            window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { if (refImage && refImage.width) { if (canvasZoom === 1) renderRefCanvas(); updateImageTransform(); } }, 150); });
         }
         function toggleGrayscale() { isGrayscale = !isGrayscale; document.getElementById('btn-grayscale').classList.toggle('active', isGrayscale); renderRefCanvas(); }
         function alignWheelToRGB(r, g, b) {
@@ -1993,19 +1638,23 @@
         function alignWheelToSample() { alignWheelToRGB(sampledColor.r, sampledColor.g, sampledColor.b); }
 
         function loadGeminiStatusUI() {
-            const key = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY) || "", model = localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
-            document.getElementById('gemini-key-input').value = key; document.getElementById('gemini-model-input').value = model;
+            const key = safeStorageGet(localStorage, STORAGE_KEYS.GEMINI_KEY) || "", model = safeStorageGet(localStorage, STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
+            const keyIn = document.getElementById('gemini-key-input'), modIn = document.getElementById('gemini-model-input');
+            if (keyIn) keyIn.value = key;
+            if (modIn) modIn.value = model;
             const dot = document.getElementById('gemini-status-dot'), label = document.getElementById('gemini-status-label');
-            if (key.length > 10) { dot.classList.add('ok'); label.textContent = "Clé API : Prête"; }
-            else { dot.classList.remove('ok'); label.textContent = "Clé API : À configurer"; }
+            if (dot && label) {
+                if (key.length > 10) { dot.classList.add('ok'); label.textContent = "Clé API : Prête"; }
+                else { dot.classList.remove('ok'); label.textContent = "Clé API : À configurer"; }
+            }
         }
         function saveGeminiSettings() {
             const key = document.getElementById('gemini-key-input').value.trim(), model = document.getElementById('gemini-model-input').value.trim() || "gemini-3.8-flash";
             if (!key) return alert("Veuillez saisir une clé API valide.");
-            localStorage.setItem(STORAGE_KEYS.GEMINI_KEY, key); localStorage.setItem(STORAGE_KEYS.GEMINI_MODEL, model);
+            safeStorageSet(localStorage, STORAGE_KEYS.GEMINI_KEY, key); safeStorageSet(localStorage, STORAGE_KEYS.GEMINI_MODEL, model);
             loadGeminiStatusUI(); closeModal('gemini-modal');
         }
-        function clearGeminiSettings() { localStorage.removeItem(STORAGE_KEYS.GEMINI_KEY); document.getElementById('gemini-key-input').value = ""; loadGeminiStatusUI(); }
+        function clearGeminiSettings() { safeStorageRemove(localStorage, STORAGE_KEYS.GEMINI_KEY); document.getElementById('gemini-key-input').value = ""; loadGeminiStatusUI(); }
         function prepareImagePayloadFromRef() {
             const scale = Math.min(1, 1024 / Math.max(refImage.width, refImage.height)), offCanvas = document.createElement('canvas');
             offCanvas.width = Math.max(1, Math.round(refImage.width * scale)); offCanvas.height = Math.max(1, Math.round(refImage.height * scale));
@@ -2024,7 +1673,7 @@
             }).sort((a, b) => a.bestDist - b.bestDist).slice(0, 45).map(x => `${x.paint.brand}: ${x.paint.name} (${x.paint.hex})`).join(" | ");
         }
         async function analyzeFigureWithGemini() {
-            const apiKey = localStorage.getItem(STORAGE_KEYS.GEMINI_KEY), model = localStorage.getItem(STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
+            const apiKey = safeStorageGet(localStorage, STORAGE_KEYS.GEMINI_KEY), model = safeStorageGet(localStorage, STORAGE_KEYS.GEMINI_MODEL) || "gemini-3.8-flash";
             if (!apiKey) return openModal('gemini-modal');
             if (!refImage || !refImage.src) return alert("Chargez d'abord une photo.");
             const btn = document.getElementById('btn-analyze-ai'), panel = document.getElementById('ai-recipe-panel');
@@ -2033,7 +1682,7 @@
             try {
                 const { base64, samplePoints } = prepareImagePayloadFromRef(), paintPool = buildRelevantPaintContext(samplePoints);
                 const styleChoice = document.getElementById('ai-style-select').value, userFocus = document.getElementById('ai-focus-input').value.trim();
-                const prompt = `Tu es un maître peintre sur figurines. Analyse cette photo en français pour l'établi. Style : ${styleChoice}. ${userFocus ? `Focus : ${userFocus}.` : ''} Identifie la lumière, 3 à 5 teintes dominantes (HEX) et une Fiche de Recette en 4 étapes (Base, Ombrage/Lavis, Glacis, Rehauts) avec pots Citadel, Vallejo, Army Painter et AK Interactive en priorisant : [${paintPool}].`;
+                const prompt = `Tu es un maître peintre sur figurines. Analyse cette photo en français pour l'établi. Style : ${styleChoice}. ${userFocus ? `Focus : ${userFocus}.` : ''} Identifie la lumière, 3 à 5 teintes dominantes (HEX) et une Fiche de Recette en 4 étapes (Base, Ombrage/Lavis, Glacis, Rehauts) avec pots Citadel, Vallejo, Army Painter, Kimera Kolors et AK Interactive en priorisant : [${paintPool}].`;
                 const responseSchema = {
                     type: "OBJECT",
                     properties: {
@@ -2052,7 +1701,17 @@
                 if (!response.ok) throw new Error(json.error?.message || `Erreur HTTP ${response.status}`);
                 const rawText = json.candidates?.[0]?.content?.parts?.[0]?.text;
                 if (!rawText) throw new Error("Réponse vide du service d'analyse.");
-                lastAiRecipe = JSON.parse(rawText); renderAiRecipe(lastAiRecipe);
+
+                const mdFence = "`".repeat(3);
+                let cleanedText = rawText.trim();
+                if (cleanedText.includes(mdFence)) {
+                    cleanedText = cleanedText.replace(new RegExp(mdFence + "(?:json)?\\s*", "gi"), "").replace(new RegExp("\\s*" + mdFence, "g"), "").trim();
+                }
+                const firstBrace = cleanedText.indexOf("{"), lastBrace = cleanedText.lastIndexOf("}");
+                if (firstBrace !== -1 && lastBrace > firstBrace) cleanedText = cleanedText.slice(firstBrace, lastBrace + 1);
+
+                lastAiRecipe = JSON.parse(cleanedText);
+                renderAiRecipe(lastAiRecipe);
             } catch (err) {
                 panel.innerHTML = `<div class="recipe-error"><strong>Échec :</strong> ${escapeHtml(err.message)}</div>`;
             } finally { btn.disabled = false; btn.innerHTML = "<span>✨ Générer la Fiche de Recette</span>"; }
@@ -2087,7 +1746,8 @@
                 d.teintes_dominantes.map(t => `- ${t.nom} (${t.hex}) : ${t.zone}`).join('\n') + `\n\nÉTAPES :\n` +
                 d.etapes_recette.map((s, i) => `${i + 1}. [${s.phase}] (${s.zone}) ${s.instructions} -> Citadel: ${s.pots_citadel} | Vallejo: ${s.pots_vallejo} | AP: ${s.pots_army_painter}${s.pots_ak ? ' | AK: ' + s.pots_ak : ''}`).join('\n') +
                 `\n\nASTUCE : ${d.conseil_etabli}`;
-            navigator.clipboard.writeText(text); suiteShowToast("Fiche de recette copiée");
+            if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+            suiteShowToast("Fiche de recette copiée");
         }
         function escapeHtml(str) { return String(str || "").replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
         function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -2095,26 +1755,62 @@
         document.querySelectorAll('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) m.classList.remove('open'); }));
 
         /* =====================================================================
+           COMPTEUR DE VUES GLOBAL DISCRET (counterapi.dev + fallback localStorage)
+           ===================================================================== */
+        async function initVisitCounter() {
+            const countEl = document.getElementById('visit-count-value'), counterLine = document.getElementById('visit-counter');
+            if (!countEl) return;
+            const SESSION_KEY = 'atelier_session_counted_v1', LOCAL_KEY = 'atelier_local_visits_v1';
+            const alreadyCounted = safeStorageGet(sessionStorage, SESSION_KEY) === '1';
+            const endpoint = alreadyCounted
+                ? 'https://api.counterapi.dev/v1/bloow85-roue-chromatique/visites'
+                : 'https://api.counterapi.dev/v1/bloow85-roue-chromatique/visites/up';
+            try {
+                const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 4500);
+                const res = await fetch(endpoint, { method: 'GET', mode: 'cors', cache: 'no-store', signal: ctrl.signal });
+                clearTimeout(timer);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                const count = typeof data.count === 'number' ? data.count : (typeof data.value === 'number' ? data.value : null);
+                if (count === null) throw new Error('Format invalide');
+                safeStorageSet(sessionStorage, SESSION_KEY, '1');
+                safeStorageSet(localStorage, LOCAL_KEY, String(count));
+                countEl.textContent = count.toLocaleString('fr-FR');
+            } catch (err) {
+                let localCount = parseInt(safeStorageGet(localStorage, LOCAL_KEY) || '0', 10) || 0;
+                if (!alreadyCounted) {
+                    localCount += 1;
+                    safeStorageSet(localStorage, LOCAL_KEY, String(localCount));
+                    safeStorageSet(sessionStorage, SESSION_KEY, '1');
+                }
+                countEl.textContent = localCount.toLocaleString('fr-FR');
+                if (counterLine) counterLine.title = 'Compteur local (mode hors-ligne)';
+            }
+        }
+
+        /* =====================================================================
            MODULE SUITE D'ATELIER (PRÉFIXE ISOLÉ suite-)
            ===================================================================== */
         const SUITE_DEFAULT_CATALOG = {
-            version: "2026.1-multi",
-            source: "Catalogue intégré (5 marques)",
+            version: "2026.4.4-multi",
+            source: "Catalogue intégré (6 marques)",
             paints: MASTER_PAINT_TUPLES.map(t => ({ brand: t[0], range: t[1], category: t[2], name: t[3], ref: t[4], hex: t[5], metallic: Boolean(t[6]) }))
         };
-        const SUITE_STORAGE_KEYS = { CATALOG: "atelier_suite_catalog_v1", MEMOS: "atelier_suite_dilution_memos_v1" };
+        const SUITE_STORAGE_KEYS = { CATALOG: "atelier_suite_catalog_v2", MEMOS: "atelier_suite_dilution_memos_v1" };
         let suiteCatalog = null, suiteActiveSourceBrand = "Vallejo", suiteSelectedSourcePaint = null;
         let suiteDilutionState = { mode: "airbrush", usage: "base", nozzle: "0.28", paintType: "standard", unit: "drops", totalDrops: 20 };
         let suiteSavedMemos = [], suiteToastTimer = null;
 
         function suiteShowToast(msg) {
-            const el = document.getElementById("suite-toast-banner");
-            if (!el) return;
-            el.textContent = msg; el.classList.add("show");
-            clearTimeout(suiteToastTimer);
+            const el = document.getElementById("suite-toast-banner"); if (!el) return;
+            el.textContent = msg; el.classList.add("show"); clearTimeout(suiteToastTimer);
             suiteToastTimer = setTimeout(() => el.classList.remove("show"), 1800);
         }
-        function suiteCopyText(text, msg = "Copié !") { if (!text) return; navigator.clipboard.writeText(text).then(() => suiteShowToast(msg)).catch(() => suiteShowToast(msg)); }
+        function suiteCopyText(text, msg = "Copié !") {
+            if (!text) return;
+            if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => suiteShowToast(msg)).catch(() => suiteShowToast(msg));
+            else suiteShowToast(msg);
+        }
         function suiteEscapeHtml(str) { return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m])); }
         function suiteHexToRgb(hex) { const c = String(hex || "#000000").replace("#", "").trim(); return [parseInt(c.substring(0, 2), 16) || 0, parseInt(c.substring(2, 4), 16) || 0, parseInt(c.substring(4, 6), 16) || 0]; }
         function suiteRgbToHex(r, g, b) { return "#" + [r, g, b].map(x => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("").toUpperCase(); }
@@ -2142,7 +1838,7 @@
             return clone;
         }
         function suiteLoadCatalog() {
-            const saved = localStorage.getItem(SUITE_STORAGE_KEYS.CATALOG);
+            const saved = safeStorageGet(localStorage, SUITE_STORAGE_KEYS.CATALOG);
             if (saved) { try { const parsed = JSON.parse(saved); if (parsed && Array.isArray(parsed.paints) && parsed.paints.length > 0) { suiteCatalog = suiteNormalizeCatalog(parsed); return; } } catch (e) {} }
             suiteCatalog = suiteNormalizeCatalog(SUITE_DEFAULT_CATALOG);
         }
@@ -2157,7 +1853,7 @@
                     suiteCatalog.paints.forEach(p => index.set(`${p.brand.toLowerCase()}::${p.name.toLowerCase()}`, p));
                     imported.paints.forEach(p => index.set(`${p.brand.toLowerCase()}::${p.name.toLowerCase()}`, p));
                     suiteCatalog = { version: json.version || "Perso", source: `Importé (${file.name})`, paints: Array.from(index.values()) };
-                    localStorage.setItem(SUITE_STORAGE_KEYS.CATALOG, JSON.stringify(suiteCatalog));
+                    safeStorageSet(localStorage, SUITE_STORAGE_KEYS.CATALOG, JSON.stringify(suiteCatalog));
                     suiteInitConverterUI(); suiteShowToast(`${imported.paints.length} peintures fusionnées (${suiteCatalog.paints.length} total)`);
                 } catch (err) { alert("Erreur de lecture JSON : " + err.message); }
             };
@@ -2167,7 +1863,7 @@
             const blob = new Blob([JSON.stringify(suiteCatalog, null, 2)], { type: "application/json" }), a = document.createElement("a");
             a.href = URL.createObjectURL(blob); a.download = "peintures_atelier_db.json"; a.click(); URL.revokeObjectURL(a.href); suiteShowToast("Catalogue JSON exporté !");
         }
-        function suiteResetCatalog() { localStorage.removeItem(SUITE_STORAGE_KEYS.CATALOG); suiteCatalog = suiteNormalizeCatalog(SUITE_DEFAULT_CATALOG); suiteInitConverterUI(); suiteShowToast("Catalogue d'origine restauré"); }
+        function suiteResetCatalog() { safeStorageRemove(localStorage, SUITE_STORAGE_KEYS.CATALOG); suiteCatalog = suiteNormalizeCatalog(SUITE_DEFAULT_CATALOG); suiteInitConverterUI(); suiteShowToast("Catalogue d'origine restauré"); }
 
         function suiteInitConverterUI() {
             const brands = [...new Set(suiteCatalog.paints.map(p => p.brand))];
@@ -2381,7 +2077,7 @@
             let p = baseData.p, t = baseData.t, r = baseData.r, extraTip = "";
             if (suiteDilutionState.paintType === "dense") {
                 const shift = Math.min(8, Math.round(p * 0.14)); p = Math.max(10, p - shift); t += Math.max(0, shift - 1); r += 1;
-                extraTip = " Peinture épaisse (Citadel/Scale75) : mélangez énergiquement avant application.";
+                extraTip = " Peinture épaisse (Citadel/Scale75/Kimera) : mélangez énergiquement avant application.";
             } else if (suiteDilutionState.paintType === "metallic") {
                 if (suiteDilutionState.usage !== "drybrush") { const shift = Math.min(6, Math.round(t * 0.12)); p = Math.min(92, p + shift); t = Math.max(0, t - shift); }
                 extraTip = " Peinture métallique : préférez un diluant acrylique dédié plutôt que l'eau pour éviter la séparation des paillettes.";
@@ -2418,15 +2114,16 @@
             const text = `DOSAGE ${modeTxt.toUpperCase()} — ${c.usageLabel}\nVolume : ${Math.round(c.totalDrops)} gouttes (${suiteFormatMl(c.totalDrops)}) | Ratio : ${c.ratioStr}\n• Peinture : ${suiteFormatDrops(c.paintDrops)} (${c.p}%)\n• Diluant : ${suiteFormatDrops(c.thinnerDrops)} (${c.t}%)\n• Retardateur / Flow : ${suiteFormatDrops(c.retarderDrops)} (${c.r}%)\n` + (suiteDilutionState.mode === "airbrush" ? `• Pression : ${c.psi}\n` : `• Outil : ${c.toolInfo}\n`) + `• Consistance : ${c.cons}`;
             suiteCopyText(text, "Dosage copié dans le presse-papiers");
         }
-        function suiteLoadMemos() { try { const raw = localStorage.getItem(SUITE_STORAGE_KEYS.MEMOS); suiteSavedMemos = raw ? JSON.parse(raw) : []; } catch (e) { suiteSavedMemos = []; } suiteRenderMemos(); }
+        function suiteLoadMemos() { try { const raw = safeStorageGet(localStorage, SUITE_STORAGE_KEYS.MEMOS); suiteSavedMemos = raw ? JSON.parse(raw) : []; } catch (e) { suiteSavedMemos = []; } suiteRenderMemos(); }
         function suiteSaveDilutionMemo() {
             const c = suiteGetCurrentDilutionCalculation(), modeStr = suiteDilutionState.mode === "airbrush" ? `Aéro ${suiteDilutionState.nozzle}mm` : "Pinceau";
             suiteSavedMemos.unshift({ id: Date.now(), title: `${modeStr} · ${c.usageLabel}`, detail: `${suiteFormatDrops(c.paintDrops)} Peint. + ${suiteFormatDrops(c.thinnerDrops)} Dil. + ${suiteFormatDrops(c.retarderDrops)} Ret. (${c.p}/${c.t}/${c.r}%)` });
-            suiteSavedMemos = suiteSavedMemos.slice(0, 6); localStorage.setItem(SUITE_STORAGE_KEYS.MEMOS, JSON.stringify(suiteSavedMemos));
+            suiteSavedMemos = suiteSavedMemos.slice(0, 6);
+            safeStorageSet(localStorage, SUITE_STORAGE_KEYS.MEMOS, JSON.stringify(suiteSavedMemos));
             suiteRenderMemos(); suiteShowToast("Recette ajoutée aux mémos");
         }
-        function suiteDeleteMemo(id) { suiteSavedMemos = suiteSavedMemos.filter(m => m.id !== id); localStorage.setItem(SUITE_STORAGE_KEYS.MEMOS, JSON.stringify(suiteSavedMemos)); suiteRenderMemos(); }
-        function suiteClearAllMemos() { suiteSavedMemos = []; localStorage.removeItem(SUITE_STORAGE_KEYS.MEMOS); suiteRenderMemos(); }
+        function suiteDeleteMemo(id) { suiteSavedMemos = suiteSavedMemos.filter(m => m.id !== id); safeStorageSet(localStorage, SUITE_STORAGE_KEYS.MEMOS, JSON.stringify(suiteSavedMemos)); suiteRenderMemos(); }
+        function suiteClearAllMemos() { suiteSavedMemos = []; safeStorageRemove(localStorage, SUITE_STORAGE_KEYS.MEMOS); suiteRenderMemos(); }
         function suiteRenderMemos() {
             const sec = document.getElementById("suite-memo-section"), list = document.getElementById("suite-memo-list");
             if (suiteSavedMemos.length === 0) { sec.style.display = "none"; return; }
@@ -2447,12 +2144,19 @@
         }
 
         /* =====================================================================
-           INITIALISATION UNIFIÉE AU CHARGEMENT DE LA PAGE
+           INITIALISATION UNIFIÉE RÉSILIENTE (DOMContentLoaded)
            ===================================================================== */
-        window.onload = async function () {
-            await initApp();
-            suiteInitApp();
-        };
+        async function bootstrapAtelier() {
+            try { await initApp(); } catch (err) { console.error("Erreur init Roue:", err); }
+            try { suiteInitApp(); } catch (err) { console.error("Erreur init Suite:", err); }
+            try { initVisitCounter(); } catch (err) {}
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootstrapAtelier);
+        } else {
+            bootstrapAtelier();
+        }
     </script>
 </body>
 </html>
