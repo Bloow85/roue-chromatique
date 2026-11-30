@@ -1,87 +1,95 @@
-# Roue Chromatique d'Atelier (RYB) & Suite Figuriniste v4.3
+Roue Chromatique d'Atelier (RYB) & Suite Figuriniste v4.4
 
-[![Buy Me A Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Soutenir-orange?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/Bloow85)
-[![Statut](https://img.shields.io/badge/Version-4.3-blue.svg)](https://bloow85.github.io/roue-chromatique/)
+[![Accéder à l'application](https://img.shields.io/badge/Lancer_l'Outil-En_Ligne-2ea44f?style=for-the-badge&logo=google-chrome&logoColor=white)](https://bloow85.github.io/roue-chromatique/)
+[![Version](https://img.shields.io/badge/Version-4.4-blue?style=for-the-badge)](https://bloow85.github.io/roue-chromatique/)
+[![Gratuit & Sans Pub](https://img.shields.io/badge/100%25_Gratuit-Sans_Publicit%C3%A9-lightgrey?style=for-the-badge)](https://bloow85.github.io/roue-chromatique/)
+[![Buy Me A Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-Soutenir-orange?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white)](https://buymeacoffee.com/Bloow85)
 
-Outil interactif complet conçu pour les peintres de figurines, modélistes et créateurs visuels, réunissant une **roue chromatique double-disque traditionnelle d'atelier (RYB)** et une **Suite d'Atelier** (convertisseur multi-marques & calculateur de dilution aérographe/pinceau) directement dans le navigateur.
+Outil web interactif 100 % gratuit et sans publicité conçu pour les peintres de figurines, modélistes, maquettistes et créateurs visuels. Il réunit directement dans le navigateur une roue chromatique double-disque traditionnelle d'atelier (RYB) et une Suite d'Atelier (convertisseur multi-marques et calculateur de dilution aérographe/pinceau).
 
-Contrairement aux écrans qui fonctionnent par addition de lumière (RVB), la peinture physique suit une logique de synthèse soustractive inspirée du cercle RYB (*Red - Yellow - Blue* / Rouge - Jaune - Bleu). L'application aide à choisir des harmonies, doser les mélanges et dilutions, anticiper l'OSL, convertir vos références entre marques et analyser des photos de référence sur PC, tablette ou smartphone.
-
----
-
-## Nouveautés & Fonctionnalités Clés (v4.3)
-
-### 1. Ergonomie d'Atelier, Aide Interactive & Navigation Tactile
-- **Double espace de travail :** Basculez instantanément entre la **🎨 Roue Chromatique** et la **🖌️ Suite d'Atelier** depuis la barre de navigation supérieure.
-- **Guide Pratique intégré (`❓ Aide`) :** Modale pédagogique expliquant l'usage des codes `#HEX`, les harmonies, l'OSL, la loupe 1 px et les dosages de dilution pour les débutants et non-graphistes.
-- **7 boutons `?` contextuels :** Chaque module dispose d'un bouton d'aide tactile/cliquable affichant un encart explicatif directement dans sa carte.
-- **Infobulles `#HEX` pédagogiques & copie rapide :** Touchez n'importe quelle pastille couleur pour copier son code `#HEX` exact dans le presse-papiers.
-- **Interface responsive :** Conçue pour ordinateur, tablette et mobile avec zones tactiles élargies et contrôle gestuel.
-
-### 2. Disque Rotatif RYB & Base de Pots Dynamique (JSON)
-- **Palette rotative 12 secteurs :** Tournez le disque central au glisser (souris ou tactile) ou touchez directement un quartier / les boutons pas-à-pas.
-- **Correspondances multi-marques :** Recherche des teintes proches selon la distance perceptuelle **Redmean + HSL** parmi **Citadel**, **Vallejo / Prince August**, **The Army Painter** et **AK Interactive**.
-- **Base personnalisable :** Importez un fichier `peintures_db.json` local, synchronisez une URL JSON ou exportez votre catalogue actuel.
-
-### 3. Harmonies Visuelles & Neutralisation Soustractive
-- **Accords automatiques :** Complémentaire (180°), Opposé divisé (*Split*), Triade (120°), Tétrade (90°) et Analogue (30°).
-- **4 Déclinaisons :** Teinte pure, éclaircie (+ blanc), rompue (+ gris) et assombrie (+ noir).
-- **Neutralisation soustractive :** Mélangez une teinte avec son opposée pour assombrir et désaturer naturellement sans salir vos ombres au noir pur.
-- **Ambiance globale :** Ajustez la saturation et la luminosité de la roue pour simuler des rendus sombres (*Grimdark*) ou pastel, avec mise à jour des pots conseillés en temps réel.
-
-### 4. Simulation Optique & OSL (*Object Source Lighting*)
-- **Réaction pigment / lumière :** Aperçu sur sphère 3D simulée et pastilles de rendu selon la source lumineuse choisie (*Soleil*, *Flamme*, *Plasma Vert*, *Cyan Magic*, *Alarme*).
-- **Aide à l'application :** Repères sur les zones d'absorption, de glacis intermédiaire et de rehauts d'arête.
-
-### 5. Photo de Référence, Zoom x4, Déplacement & Loupe 1 px
-- **Zoom ciblé jusqu'à x4 :** Molette de souris centrée sous le pointeur et pincement à deux doigts sur écran tactile.
-- **Déplacement libre (*Pan & Drag*) :** Glissez sur l'image pour parcourir les zones agrandies sans perdre le cadrage ; un clic/tap court sans glissement prélève la couleur à la pipette.
-- **Loupe à réticule circulaire :** Agrandissement au survol avec viseur circulaire et repère central de **1 pixel** pour cibler les petits détails.
-- **Outils rapides :** Passage en **N&B** pour juger les contrastes et valeurs, **Reset Zoom**, **Caler roue** sur la couleur sondée et **Changer** de photo.
-
-### 6. Assistant IA & Fiche de Recette (API Gemini — Optionnel)
-- **Lecture de l'image :** Extraction des teintes dominantes (cliquables pour caler la roue) et analyse de la lumière.
-- **Recette structurée en 4 phases :** *Base*, *Ombrage/Lavis*, *Glacis* et *Rehauts* selon le style (*Tabletop*, *Grimdark*, *Exposition*, *NMM*) et une précision optionnelle, en s'appuyant sur les pots de la base active.
-- **Copie en un clic :** Récupération rapide de la fiche complète dans le presse-papiers.
-
-### 7. Suite d'Atelier : Convertisseur Multi-Marques (5 Marques)
-- **Catalogue maître intégré :** **Vallejo**, **Citadel**, **AK Interactive**, **Army Painter (Fanatic)** et **Scale75** (teintes mates et métalliques).
-- **Algorithme perceptuel Redmean + HSL :** Calcule le pourcentage de proximité visuelle dans les 4 autres marques en séparant automatiquement les peintures mates et métalliques.
-- **Rebond & personnalisation :** Bouton **Cibler →** pour basculer d'un pot équivalent vers sa marque, recherche par nom/référence/`#HEX`, et import/export de catalogues `.json`.
-
-### 8. Suite d'Atelier : Calculateur de Dilution (Aérographe & Pinceau)
-- **Modes dédiés :** **Aérographe** (avec sélection du diamètre de buse : `0,2 mm`, `0,28 mm`, `0,35 mm`, `0,4 mm` et pression indicative en PSI / bar) ou **Pinceau**.
-- **Usages & viscosités :** Aplat, Glacis/Filtre, Lavis/Ombrage, Effets/Dégradés fins ou Brossage à sec, ajustés selon la viscosité du pot (Acrylique standard, Épaisse/Dense, Métallique).
-- **Dosage précis Peinture / Diluant / Retardateur :** Conversion automatique en gouttes et millilitres (`1 ml ≈ 20 gouttes`), barre visuelle des proportions, conseils d'établi et sauvegarde de **Mémos d'atelier** en local.
+Contrairement aux écrans qui fonctionnent par addition de lumière (RVB), la peinture physique obéit à la synthèse soustractive du cercle RYB (Red - Yellow - Blue / Rouge - Jaune - Bleu). L'application permet de construire des harmonies cohérentes, neutraliser vos ombres sans les salir, doser vos dilutions au millilitre ou à la goutte, anticiper l'OSL, convertir vos teintes entre marques et analyser vos photos de référence sur PC, tablette ou smartphone.
 
 ---
 
-## Démarrage Rapide & Configuration
+Accès Direct
 
-### 1. Ouvrir l'outil
-Accédez directement à [https://bloow85.github.io/roue-chromatique/](https://bloow85.github.io/roue-chromatique/) dans votre navigateur (PC, tablette ou smartphone)[cite: 1]. La roue chromatique, l'OSL, la loupe, le convertisseur multi-marques, le calculateur de dilution et les bases intégrées fonctionnent sans aucune configuration préalable.
-
-### 2. Configurer l'analyse IA Gemini (optionnel)
-La clé et le modèle sont enregistrés uniquement en local dans votre navigateur (`localStorage`) :
-1. Cliquez sur **`API Gemini : À configurer`** en haut de la page.
-2. Saisissez votre clé API Google AI Studio et choisissez le modèle souhaité (`gemini-3.8-flash` par défaut).
-3. Validez avec **Enregistrer**.
-
-### 3. Charger ou personnaliser les bases de pots JSON (optionnel)
-1. Cliquez sur **`Base pots`** en haut de la page (ou utilisez la barre d'import/export dans le **Convertisseur Multi-Marques**).
-2. Importez un fichier `.json` local ou saisissez l'URL d'un JSON compatible, puis cliquez sur **Sync**.
-3. Cliquez sur **Exporter JSON** à tout moment pour sauvegarder ou éditer la structure des pots (`brand`, `range`, `name`, `ref`, `hex`).
+- Application en ligne : https://bloow85.github.io/roue-chromatique/
+- Installation requise : Aucune. Fonctionne directement dans votre navigateur sans création de compte ni serveur externe.
 
 ---
 
-## Rappels Théoriques Rapides
-- **Primaires / Secondaires / Tertiaires :** Les 3 primaires RYB (Rouge, Jaune, Bleu) génèrent les secondaires (Orange, Vert, Violet), puis les tertiaires intermédiaires.
-- **Contraste & équilibre :** Les harmonies complémentaires dynamisent un point focal, tandis que les harmonies analogues favorisent des transitions plus douces.
+Fonctionnalités Principales (v4.4)
+
+Ergonomie d'Atelier, Aide Interactive & Navigation Tactile
+- Double espace de travail : Basculez instantanément entre la Roue Chromatique et la Suite d'Atelier depuis la barre supérieure.
+- Guide Pratique intégré (`Aide`) : Modale pédagogique détaillant l'usage des codes `#HEX`, des harmonies, de l'OSL, de la loupe 1 px et des dosages de dilution.
+- 7 boutons `?` contextuels : Chaque module dispose d'un encart explicatif dépliable directement dans sa carte.
+- Infobulles `#HEX` et copie rapide : Cliquez ou touchez n'importe quelle pastille couleur pour copier son code `#HEX` exact dans le presse-papiers.
+- Interface responsive : Adaptée aux écrans PC, tablettes et smartphones avec contrôle tactile fluide.
+
+Disque Rotatif RYB & Base de Pots Dynamique (JSON)
+- Palette rotative 12 secteurs (Drag & Drop fluide) : Faites pivoter le disque central librement à la souris ou au doigt, touchez directement un secteur ou utilisez les boutons pas-à-pas.
+- Correspondances multi-marques : Recherche des teintes les plus proches selon la distance perceptuelle Redmean + HSL parmi Citadel, Vallejo / Prince August, The Army Painter et AK Interactive.
+- Catalogue personnalisable : Importez votre propre fichier `peintures_db.json`, synchronisez une URL distante ou exportez votre base actuelle.
+
+Harmonies Visuelles & Neutralisation Soustractive
+- 5 accords automatiques : Complémentaire (`180°`), Opposé divisé / Split (`150° / 210°`), Triade (`120°`), Tétrade (`90°`) et Analogue (`30°`).
+- 4 déclinaisons par teinte : Teinte pure, éclaircie (+ blanc), rompue (+ gris) et assombrie (+ noir).
+- Neutralisation soustractive : Mélangez une couleur avec son opposée pour assombrir et désaturer naturellement vos ombres sans recourir au noir pur.
+- Simulateur d'ambiance globale : Ajustez la saturation et la luminosité de la roue pour tester des rendus sombres (Grimdark) ou pastel avec mise à jour immédiate des pots recommandés.
+
+Simulation Optique & OSL (Object Source Lighting)
+- Réaction pigment / lumière : Prévisualisation sur sphère 3D simulée et pastilles de rendu selon la source choisie (Soleil, Flamme, Plasma Vert, Cyan Magic, Alarme).
+- Repères d'application : Visualisation des zones d'absorption, de glacis intermédiaire et de rehauts d'arête.
+
+Analyse de Photo de Référence, Zoom x4 & Loupe 1 px
+- Zoom précis jusqu'à x4 : Molette de souris centrée sous le curseur ou pincement à deux doigts sur écran tactile.
+- Déplacement libre (Pan & Drag) : Glissez sur l'image agrandie pour explorer les détails sans perdre votre cadrage ; un clic ou tap court prélève la couleur exacte à la pipette.
+- Loupe à réticule circulaire : Agrandissement au survol avec viseur de précision de 1 pixel pour cibler les zones fines (yeux, gemmes, arêtes).
+- Contrôles rapides : Mode N&B pour vérifier les valeurs et contrastes, Reset Zoom, Caler roue sur la teinte sondée et Changer de photo.
+
+Assistant IA & Fiche de Recette (API Gemini — Optionnel)
+- Analyse d'image : Extraction des teintes dominantes (cliquables pour caler la roue) et lecture de l'éclairage.
+- Recette structurée en 4 étapes : Base, Ombrage/Lavis, Glacis et Rehauts adaptée au style choisi (Tabletop, Grimdark, Exposition, NMM) à partir des pots disponibles dans la base active.
+- Copie en un clic : Export rapide de la fiche complète vers le presse-papiers.
+
+Suite d'Atelier : Convertisseur Multi-Marques (5 Marques)
+- Catalogue maître intégré : Vallejo, Citadel, AK Interactive, The Army Painter (Fanatic) et Scale75 (gammes mates et métalliques).
+- Algorithme perceptuel Redmean + HSL : Calcule le pourcentage de proximité visuelle entre les 5 marques en séparant automatiquement les finitions mates et métalliques.
+- Navigation rapide : Bouton Cibler pour basculer vers la marque d'un équivalent, recherche par nom, référence ou `#HEX`, et import/export de bases `.json`.
+
+Suite d'Atelier : Calculateur de Dilution (Aérographe & Pinceau)
+- Modes dédiés : Aérographe (choix du diamètre de buse : `0,2 mm`, `0,28 mm`, `0,35 mm`, `0,4 mm` avec pression indicative en PSI / bar) et Pinceau.
+- Usages & viscosités : Aplat, Glacis/Filtre, Lavis/Ombrage, Effets/Dégradés fins ou Brossage à sec, calibrés selon la consistance du pot (Acrylique standard, Épaisse/Dense, Métallique).
+- Dosage Peinture / Diluant / Retardateur : Calcul automatique en gouttes et millilitres (`1 ml ≈ 20 gouttes`), jauge visuelle des proportions, conseils d'établi et sauvegarde locale de Mémos d'atelier.
 
 ---
 
-## Propriété Intellectuelle & Droits d'Auteur
+Démarrage Rapide & Configuration
 
-(c) 2026 Marc BRONKAERT (bloow85). Tous droits réservés.
+1. Utiliser l'application immédiatement : Ouvrez https://bloow85.github.io/roue-chromatique/. Tous les modules d'atelier fonctionnent hors-ligne une fois la page chargée, sans aucun réglage obligatoire.
+2. Activer l'Assistant IA Gemini (optionnel) : Votre clé API reste strictement stockée en local dans votre navigateur (`localStorage`) et n'est jamais transmise à un serveur tiers. Cliquez sur `API Gemini : À configurer` dans la barre supérieure, collez votre clé API Google AI Studio, sélectionnez le modèle (`gemini-2.5-flash` par défaut) puis cliquez sur Enregistrer.
+3. Importer ou personnaliser un catalogue de peintures (optionnel) : Cliquez sur `Base pots` en haut de l'écran (ou utilisez les commandes du Convertisseur Multi-Marques), chargez un fichier `.json` local ou renseignez l'URL d'un JSON compatible puis cliquez sur Sync. Utilisez Exporter JSON pour sauvegarder vos pots (`brand`, `range`, `name`, `ref`, `hex`).
+
+---
+
+Structure du Dépôt
+
+- `index.html` : Application complète autonome (interface, moteur chromatique RYB, simulation OSL, loupe, convertisseur, calculateur de dilution et catalogues intégrés).
+- `peintures_db.json` : Base de données JSON des références de peintures utilisées pour la synchronisation et la personnalisation.
+- `README.md` : Documentation complète du projet.
+
+---
+
+Rappels Théoriques d'Atelier
+
+- Primaires, Secondaires & Tertiaires RYB : Les 3 couleurs primaires (Rouge, Jaune, Bleu) produisent par mélange les secondaires (Orange, Vert, Violet), puis les 6 tertiaires intermédiaires.
+- Contraste vs Harmonie : Les accords complémentaires (`180°`) attirent l'œil sur un point focal (visage, arme, gemme), tandis que les accords analogues (`30°`) assurent des transitions douces et naturelles.
+
+---
+
+Propriété Intellectuelle & Droits d'Auteur
+
+© 2026 Marc BRONKAERT (`bloow85`). Tous droits réservés.
 
 Usage personnel, pédagogique et d'atelier non-commercial autorisé. Toute reproduction, modification non autorisée, redistribution ou exploitation commerciale sans accord écrit préalable de l'auteur est interdite.
